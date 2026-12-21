@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก — HA.OS</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  figure { margin: 14px 0 18px; break-inside: avoid-page; }
+  figure img { display: block; max-width: 100%; margin: 0 auto; border: 1px solid #c9ced6; border-radius: 4px; }
+  figure.ticket img { max-width: 260px; }
+  .tickets { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+  .tickets { gap: 12px; }
+  .tickets figure { flex: 0 0 31%; margin: 6px 0; }
+  .tickets figure img { max-width: 100%; }
+  ol.steps { padding-left: 22px; } ol.steps li { margin: 4px 0; }
+  .who { display: inline-block; padding: 1px 10px; border-radius: 10px; background: #eef3fb; border: 1px solid #c9d6ee; font-size: .9em; margin-right: 6px; }
+  .tip { border-left: 4px solid #fbaf3f; background: #fff8ec; padding: 8px 12px; margin: 10px 0; }
+  .warn { border-left: 4px solid #c62828; background: #fdf0f0; padding: 8px 12px; margin: 10px 0; }
+  .chip { display: inline-block; min-width: 26px; text-align: center; font-weight: 700; border-radius: 4px; padding: 0 6px; }
+  .chip.v { background: #e7f4ea; } .chip.p { background: #fdf3dc; } .chip.n { background: #e8eefb; }
+  figure.phone img { max-width: 300px; }
+  .phones { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  .phones figure { flex: 0 0 46%; margin: 6px 0; }
+  .phones figure img { max-width: 100%; }
+  .check td:first-child { width: 34px; text-align: center; }
+  table.tc td:first-child { white-space: nowrap; font-weight: 700; }
+  table.tc td:last-child { white-space: nowrap; font-size: .9em; }
+  .new { display: inline-block; padding: 0 6px; border-radius: 4px; background: #e7f4ea; color: #2e7d32; font-size: .8em; font-weight: 700; margin-left: 4px; }
+</style>
+</head><body>
+<header class="topbar"><button class="menu-btn" aria-label="เมนู" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<a href="../index.html" style="color:inherit;white-space:nowrap">← คู่มือทั้งหมด</a>
+<span class="doc-name">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก · HA.OS</span>
+<button class="print-btn" onclick="window.print()">พิมพ์ / PDF</button></header>
+<nav class="sidebar" id="sidebar"><div class="side-scroll" id="menu">
+<a class="side-item" href="#top"><span class="n">★</span><span>หน้าปกและสารบัญ</span></a>
+<div class="side-label">ภาพรวม</div>
+<a class="side-item" href="#ch1"><span class="n">1</span><span>บทนำ</span></a>
+<div class="side-sub"><a href="#sec-1-1">1.1 วัตถุประสงค์และขอบเขต</a><a href="#sec-1-2">1.2 ผู้ใช้งานและเมนู</a><a href="#sec-1-3">1.3 เส้นทางของใบ Refill</a><a href="#sec-1-4">1.4 คำศัพท์</a></div>
+<a class="side-item" href="#ch2"><span class="n">2</span><span>กติกาการซอยใบ</span></a>
+<div class="side-sub"><a href="#sec-2-1">2.1 วันที่และจำนวนวันของแต่ละใบ</a><a href="#sec-2-2">2.2 ตัวอย่าง</a><a href="#sec-2-3">2.3 จำนวนยาในแต่ละใบ</a><a href="#sec-2-4">2.4 ค่าใช้จ่ายและอายุของใบ</a></div>
+<div class="side-label">แพทย์</div>
+<a class="side-item" href="#ch3"><span class="n">3</span><span>แพทย์: สั่งยาแบบ Refill</span></a>
+<div class="side-sub"><a href="#sec-3-1">3.1 สั่งยาและติ๊ก Refill</a><a href="#sec-3-2">3.2 ตรวจหน้าต่างยืนยันแล้วบันทึก</a><a href="#sec-3-3">3.3 ผู้ป่วยมีใบ Refill รอบก่อนค้างอยู่</a><a href="#sec-3-4">3.4 ลืมติ๊กก่อนบันทึก</a><a href="#sec-3-5">3.5 ยาไม่เกิน 2 เดือน</a></div>
+<a class="side-item" href="#ch4"><span class="n">4</span><span>แพทย์: ดู แก้ไข และยกเลิกใบ Refill</span></a>
+<div class="side-sub"><a href="#sec-4-1">4.1 แท็บใบ Refill</a><a href="#sec-4-2">4.2 แก้วันที่หรือจำนวน</a><a href="#sec-4-3">4.3 ยกเลิกใบ Refill</a><a href="#sec-4-4">4.4 แก้หรือลบใบสั่งยาใบที่ 1</a></div>
+<div class="side-label">ห้องยา</div>
+<a class="side-item" href="#ch5"><span class="n">5</span><span>เภสัชกร: รับผู้ป่วย Refill</span></a>
+<div class="side-sub"><a href="#sec-5-1">5.1 ก่อนเริ่ม</a><a href="#sec-5-2">5.2 ดึงใบ Refill</a><a href="#sec-5-3">5.3 ผู้ป่วยมาก่อนหรือเลยวัน</a><a href="#sec-5-4">5.4 ตรวจและบันทึก</a></div>
+<div class="side-label">ผู้ป่วย</div>
+<a class="side-item" href="#ch6"><span class="n">6</span><span>ใบ Refill ที่ผู้ป่วยถือ</span></a>
+<div class="side-sub"><a href="#sec-6-1">6.1 หน้าตาของใบ</a><a href="#sec-6-2">6.2 สิ่งที่ควรบอกผู้ป่วย</a></div>
+<div class="side-label">อ้างอิง</div>
+<a class="side-item" href="#ch7"><span class="n">7</span><span>ปัญหาที่พบบ่อย</span></a>
+<div class="side-sub"><a href="#sec-7-1">7.1 แพทย์</a><a href="#sec-7-2">7.2 เภสัชกร</a></div>
+<a class="side-item" href="#ch8"><span class="n">8</span><span>กรณีทดสอบ</span></a>
+<div class="side-sub"><a href="#sec-8-1">8.1 แพทย์สั่งยา</a><a href="#sec-8-2">8.2 แพทย์แก้ไขและยกเลิก</a><a href="#sec-8-3">8.3 ห้องยา</a></div>
+<a class="side-item" href="#ch9"><span class="n">9</span><span>ข้อจำกัดของฉบับนี้</span></a>
+</div></nav>
+<main class="canvas">
+
+<section class="page cover-page" id="top"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<div class="cv"><div class="cv-top">คู่มือการใช้งาน</div>
+<div class="cv-mid"><div class="cv-l">ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="cv-l">โรงพยาบาลนครปฐม</div></div>
+<div class="cv-title">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก</div>
+<div class="cv-en">(แพทย์สั่งครั้งเดียว · ผู้ป่วยรับยาเป็นรอบ รอบละไม่เกิน 2 เดือน)</div>
+<table class="cv-meta"><tbody>
+<tr><th>ฉบับที่</th><td>0.1 (ฉบับร่าง)</td></tr>
+<tr><th>วันที่จัดทำ</th><td>21 ธันวาคม 2569</td></tr>
+<tr><th>ผู้ใช้เอกสาร</th><td>แพทย์ห้องตรวจผู้ป่วยนอก · เภสัชกรห้องยาผู้ป่วยนอก · ผู้สอนการใช้งาน</td></tr>
+<tr><th>ขอบเขต</th><td>การสั่งยา แก้ไข ยกเลิก และรับยาแบบ Refill ของผู้ป่วยนอก</td></tr>
+</tbody></table>
+<div class="cv-by">จัดทำโดย บริษัท อโยเดีย จำกัด</div></div>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 class="nonum">ประวัติการแก้ไขเอกสาร</h1>
+<table class="grid"><colgroup><col style="width:12%"><col style="width:20%"><col><col style="width:22%"></colgroup>
+<thead><tr><th>ฉบับที่</th><th>วันที่</th><th>รายละเอียดการแก้ไข</th><th>ผู้จัดทำ</th></tr></thead><tbody>
+<tr><td class="c">0.1</td><td>21 ธันวาคม 2569</td><td>จัดทำครั้งแรก</td><td>ทีมพัฒนาระบบ HA.OS</td></tr>
+</tbody></table>
+<h1 class="nonum" style="margin-top:28px">สารบัญ</h1>
+<div class="toc-row l1"><a href="#ch1">1. บทนำ</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-1-1">1.1 วัตถุประสงค์และขอบเขต</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-1-2">1.2 ผู้ใช้งานและเมนู</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-1-3">1.3 เส้นทางของใบ Refill</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-1-4">1.4 คำศัพท์</a><span></span></div>
+<div class="toc-row l1"><a href="#ch2">2. กติกาการซอยใบ</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-2-1">2.1 วันที่และจำนวนวันของแต่ละใบ</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-2-2">2.2 ตัวอย่าง</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-2-3">2.3 จำนวนยาในแต่ละใบ</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-2-4">2.4 ค่าใช้จ่ายและอายุของใบ</a><span></span></div>
+<div class="toc-row l1"><a href="#ch3">3. แพทย์: สั่งยาแบบ Refill</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-3-1">3.1 สั่งยาและติ๊ก Refill</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-3-2">3.2 ตรวจหน้าต่างยืนยันแล้วบันทึก</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-3-3">3.3 ผู้ป่วยมีใบ Refill รอบก่อนค้างอยู่</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-3-4">3.4 ลืมติ๊กก่อนบันทึก</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-3-5">3.5 ยาไม่เกิน 2 เดือน</a><span></span></div>
+<div class="toc-row l1"><a href="#ch4">4. แพทย์: ดู แก้ไข และยกเลิกใบ Refill</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-4-1">4.1 แท็บใบ Refill</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-4-2">4.2 แก้วันที่หรือจำนวน</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-4-3">4.3 ยกเลิกใบ Refill</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-4-4">4.4 แก้หรือลบใบสั่งยาใบที่ 1</a><span></span></div>
+<div class="toc-row l1"><a href="#ch5">5. เภสัชกร: รับผู้ป่วย Refill</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-5-1">5.1 ก่อนเริ่ม</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-5-2">5.2 ดึงใบ Refill</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-5-3">5.3 ผู้ป่วยมาก่อนหรือเลยวัน</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-5-4">5.4 ตรวจและบันทึก</a><span></span></div>
+<div class="toc-row l1"><a href="#ch6">6. ใบ Refill ที่ผู้ป่วยถือ</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-6-1">6.1 หน้าตาของใบ</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-6-2">6.2 สิ่งที่ควรบอกผู้ป่วย</a><span></span></div>
+<div class="toc-row l1"><a href="#ch7">7. ปัญหาที่พบบ่อย</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-7-1">7.1 แพทย์</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-7-2">7.2 เภสัชกร</a><span></span></div>
+<div class="toc-row l1"><a href="#ch8">8. กรณีทดสอบ</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-8-1">8.1 แพทย์สั่งยา</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-8-2">8.2 แพทย์แก้ไขและยกเลิก</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-8-3">8.3 ห้องยา</a><span></span></div>
+<div class="toc-row l1"><a href="#ch9">9. ข้อจำกัดของฉบับนี้</a><span></span></div>
+
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch1">1. บทนำ</h1>
+<h2 id="sec-1-1">1.1 วัตถุประสงค์และขอบเขต</h2>
+<p>คู่มือนี้อธิบายการสั่งยาแบบ Refill ให้ผู้ป่วยนอกที่ได้ยาหลายเดือน แพทย์สั่งยาครั้งเดียวให้ครบทุกเดือน ระบบซอยเป็นหลายใบ ใบละไม่เกิน 2 เดือน ผู้ป่วยรับยาใบแรกในวันตรวจ แล้วถือใบ Refill กลับมารับยารอบต่อไปที่ห้องยา</p><p>ครอบคลุมงานของแพทย์ที่ห้องตรวจ งานของเภสัชกรที่ห้องยาผู้ป่วยนอก และใบ Refill ที่ผู้ป่วยถือ ยังไม่รวมยากลับบ้านของผู้ป่วยใน</p>
+<h2 id="sec-1-2">1.2 ผู้ใช้งานและเมนู</h2>
+<div class="tcap">ตารางที่ 1-1 ผู้ใช้งานและเมนู</div>
+<table class="grid"><colgroup><col style="width:14%"><col style="width:38%"><col></colgroup><thead><tr><th>ผู้ใช้</th><th>หน้าที่</th><th>เมนู</th></tr></thead><tbody>
+<tr><td>แพทย์</td><td>สั่งยาแบบ Refill แก้ไขหรือยกเลิกใบ Refill</td><td>งานแพทย์ › ห้องตรวจแพทย์ › 10.3 บันทึกการตรวจรักษา › ปุ่ม <b>สั่งยา</b> (หน้า ลงบันทึกสั่งยา)</td></tr>
+<tr><td>เภสัชกร</td><td>ดึงใบ Refill มาแปลงเป็นใบสั่งยาในวันที่ผู้ป่วยมารับยา</td><td>งานเภสัชกรรม › ห้องยาผู้ป่วยนอก › 14.2 ลงบันทึกการจ่ายยา</td></tr>
+<tr><td>ผู้ป่วย</td><td>เก็บใบ Refill และนำมาในวันรับยา</td><td>ไม่มีหน้าจอ</td></tr>
+</tbody></table>
+<h2 id="sec-1-3">1.3 เส้นทางของใบ Refill</h2>
+<ol class="steps">
+<li>แพทย์สั่งยาครบทุกเดือนในใบเดียว แล้วติ๊ก <b>Refill</b></li>
+<li>ระบบซอยใบให้ดูก่อน แพทย์ตรวจวันและจำนวน แล้วกดบันทึก</li>
+<li>ใบที่ 1 เป็นใบสั่งยาของวันนี้ จ่ายยาและคิดเงินตามปกติ ใบที่เหลือเป็นใบ Refill สถานะ <b>รอแปลง</b> พิมพ์ให้ผู้ป่วยถือกลับ</li>
+<li>เมื่อถึงวันรับยา ผู้ป่วยมาโรงพยาบาลพร้อมใบ Refill และเปิด Visit ก่อน</li>
+<li>เภสัชกรดึงใบ Refill เข้าหน้าจ่ายยา ตรวจ แล้วกดบันทึก ใบ Refill เปลี่ยนเป็น <b>แปลงแล้ว</b> และเกิดใบสั่งยาของวันนั้น</li>
+<li>จัดยา จ่ายยา และชำระเงินตามขั้นตอนเดิม</li>
+</ol>
+<h2 id="sec-1-4">1.4 คำศัพท์</h2>
+<div class="tcap">ตารางที่ 1-2 คำศัพท์</div>
+<table class="grid"><colgroup><col style="width:20%"><col></colgroup><thead><tr><th>คำ</th><th>ความหมาย</th></tr></thead><tbody>
+<tr><td>ใบที่ 1</td><td>ใบสั่งยาของวันที่แพทย์ตรวจ คิดเงินวันนั้น</td></tr>
+<tr><td>ใบ Refill</td><td>ใบยาของรอบถัดไป ยังไม่ใช่ใบสั่งยา และยังไม่เกิดค่าใช้จ่าย เลข 2/3 คือใบที่ 2 จากทั้งหมด 3 ใบ</td></tr>
+<tr><td>วันที่มารับยา</td><td>วันที่ระบบคำนวณให้ผู้ป่วยมารับยารอบนั้น หน้าจอห้องยาเรียกว่า วัน Refill</td></tr>
+<tr><td>รอแปลง</td><td>ผู้ป่วยยังไม่มารับยาใบนี้ แพทย์แก้ไขหรือยกเลิกได้</td></tr>
+<tr><td>แปลงแล้ว</td><td>เภสัชกรนำเข้าเป็นใบสั่งยาแล้ว ใช้ซ้ำไม่ได้</td></tr>
+<tr><td>ยกเลิก</td><td>ใช้ไม่ได้แล้ว แต่ยังเก็บไว้เป็นหลักฐานพร้อมเหตุผล</td></tr>
+</tbody></table>
+
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch2">2. กติกาการซอยใบ</h1>
+<h2 id="sec-2-1">2.1 วันที่และจำนวนวันของแต่ละใบ</h2>
+<p>ระบบดูยาที่สั่งยาวที่สุดว่าหมดวันไหน แล้วนับย้อนกลับทีละ 2 เดือนตามปฏิทิน เศษที่เหลืออยู่ในใบที่ 1</p><div class="tcap">ตารางที่ 2-1 จำนวนใบตามระยะเวลาที่สั่งยา</div>
+<table class="grid"><colgroup><col style="width:30%"><col style="width:20%"><col></colgroup><thead><tr><th>สั่งยา</th><th>จำนวนใบ</th><th>แต่ละใบ</th></tr></thead><tbody>
+<tr><td>ไม่เกิน 2 เดือน</td><td>ไม่ซอย</td><td>เป็นใบสั่งยาปกติ</td></tr>
+<tr><td>3 เดือน</td><td>2 ใบ</td><td>1 + 2 เดือน</td></tr>
+<tr><td>4 เดือน</td><td>2 ใบ</td><td>2 + 2 เดือน</td></tr>
+<tr><td>5 เดือน</td><td>3 ใบ</td><td>1 + 2 + 2 เดือน</td></tr>
+<tr><td>6 เดือน</td><td>3 ใบ</td><td>2 + 2 + 2 เดือน</td></tr>
+</tbody></table><ul>
+<li>วันที่มารับยาตรงเสาร์หรืออาทิตย์ ระบบเลื่อนมาเป็นวันศุกร์ก่อนหน้า</li>
+<li>ระบบไม่ตรวจวันหยุดนักขัตฤกษ์ ถ้าตรงวันหยุดให้ผู้ป่วยมารับก่อน หรือแพทย์แก้วันที่ในใบ Refill</li>
+<li>ถ้าใบที่ 1 เหลือไม่ถึง 7 วัน ระบบรวมเข้ากับใบถัดไป ผู้ป่วยจะได้ไม่ต้องกลับมาเร็วเกินไป เช่น สั่งยา 65 วัน จะได้ใบเดียว</li>
+</ul>
+<h2 id="sec-2-2">2.2 ตัวอย่าง</h2>
+<p>ผู้ป่วยตรวจวันที่ 21/12/2569 แพทย์นัดครั้งถัดไป 09/06/2570 และสั่งยา 171 วัน ระบบซอยเป็น 3 ใบ รูปในบทที่ 3 ใช้ตัวอย่างนี้</p><div class="tcap">ตารางที่ 2-2 ตัวอย่างการซอยยา 171 วัน</div>
+<table class="grid"><colgroup><col style="width:18%"><col style="width:20%"><col style="width:16%"><col></colgroup><thead><tr><th>ใบ</th><th>วันที่มารับยา</th><th>จำนวนวัน</th><th>หมายเหตุ</th></tr></thead><tbody>
+<tr><td>ใบที่ 1</td><td>21/12/2569</td><td>51 วัน</td><td>ใบสั่งยาของวันนี้ คิดเงินวันนี้</td></tr>
+<tr><td>Refill 2/3</td><td>10/02/2570</td><td>58 วัน</td><td></td></tr>
+<tr><td>Refill 3/3</td><td>09/04/2570</td><td>62 วัน</td><td>เลื่อนจากวันเสาร์ที่ 10/04/2570</td></tr>
+<tr><td>นัดพบแพทย์</td><td>09/06/2570</td><td></td><td></td></tr>
+</tbody></table>
+<h2 id="sec-2-3">2.3 จำนวนยาในแต่ละใบ</h2>
+<div class="tcap">ตารางที่ 2-3 วิธีแบ่งจำนวนยา</div>
+<table class="grid"><colgroup><col style="width:40%"><col></colgroup><thead><tr><th>ยา</th><th>ระบบแบ่งอย่างไร</th></tr></thead><tbody>
+<tr><td>ยาเม็ดที่ระบุขนาดและความถี่</td><td>คิดจากขนาด × ความถี่ × จำนวนวันของใบนั้น</td></tr>
+<tr><td>ยาที่แพทย์กรอกจำนวนเอง เช่น ยาพ่น ยาทา</td><td>แบ่งตามสัดส่วนวันของแต่ละใบ มีป้าย <b>กรอกจำนวนเอง</b> กำกับ ควรตรวจทุกครั้ง</td></tr>
+<tr><td>ยาที่สั่งสั้นกว่ายาตัวอื่น เช่น ยาปฏิชีวนะ 14 วัน</td><td>อยู่แค่ใบแรก ๆ จนครบจำนวนวัน มีป้าย <b>อยู่แค่ใบแรก ๆ</b></td></tr>
+<tr><td>ยาที่ผู้ป่วยเหลืออยู่ (ช่อง ยาเหลือ)</td><td>หักจากใบที่ 1 ใบเดียว</td></tr>
+</tbody></table>
+<h2 id="sec-2-4">2.4 ค่าใช้จ่ายและอายุของใบ</h2>
+<ul>
+<li>วันตรวจคิดเงินเฉพาะใบที่ 1</li>
+<li>ใบ Refill เกิดค่าใช้จ่ายเมื่อเภสัชกรแปลงเป็นใบสั่งยาแล้ว ใช้ราคาและสิทธิของวันที่มารับยา</li>
+<li>ใบ Refill ไม่มีวันหมดอายุ มารับก่อนวันได้</li>
+<li>ผู้ป่วยไม่มาตามวัน หรือเข้ารักษาเป็นผู้ป่วยใน ระบบไม่ยกเลิกใบให้ แพทย์ต้องยกเลิกเอง</li>
+<li>ระบบไม่ห้ามกลุ่มยาใดเป็นพิเศษ แพทย์พิจารณาเองว่ายาตัวไหนเหมาะกับ Refill</li>
+</ul>
+
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch3">3. แพทย์: สั่งยาแบบ Refill</h1>
+<h2 id="sec-3-1">3.1 สั่งยาและติ๊ก Refill</h2>
+<p><span class="who">แพทย์</span> งานแพทย์ › ห้องตรวจแพทย์ › 10.3 บันทึกการตรวจรักษา › ปุ่ม <b>สั่งยา</b></p><figure><img src="img/d01-order-page.png" alt="หน้าลงบันทึกสั่งยา ช่อง Refill อยู่ในกล่อง Med.Order ด้านขวาล่าง"><figcaption>รูปที่ 3-1 หน้าลงบันทึกสั่งยา ช่อง Refill อยู่ในกล่อง Med.Order ด้านขวาล่าง</figcaption></figure><ol class="steps">
+<li>ลงการวินิจฉัยโรคก่อน ถ้าไม่มีระบบจะไม่ให้บันทึกใบสั่งยา</li>
+<li>เลือกวัน <b>นัดครั้งถัดไป</b> ช่อง <b>จำนวนวันนัด</b> และจำนวนวันของยาแต่ละตัวจะเติมให้ หรือกรอกจำนวนวันเอง</li>
+<li>สั่งยาให้ครบทุกเดือนในใบเดียว ไม่ต้องหารเป็นรอบเอง</li>
+<li>ติ๊ก <b>Refill (ใบละไม่เกิน 2 เดือน)</b></li>
+<li>ดูกรอบสรุปใต้ช่อง Refill ว่าได้กี่ใบ แต่ละใบมารับวันไหน แล้วกด <b>บันทึก</b></li>
+</ol><figure><img src="img/d02-tick-preview.png" alt="ติ๊ก Refill แล้วระบบสรุปจำนวนใบ วันที่มารับยา และจำนวนวันให้ดูก่อนบันทึก" style="width:min(100%,600px)"><figcaption>รูปที่ 3-2 ติ๊ก Refill แล้วระบบสรุปจำนวนใบ วันที่มารับยา และจำนวนวันให้ดูก่อนบันทึก</figcaption></figure><p>ถ้ายาหมดก่อนหรือเลยวันนัดเกิน 7 วัน ระบบเตือนในกรอบสรุป เป็นการแจ้งให้ทราบ ยังบันทึกต่อได้</p>
+<h2 id="sec-3-2">3.2 ตรวจหน้าต่างยืนยันแล้วบันทึก</h2>
+<figure><img src="img/d04-confirm.png" alt="หน้าต่างยืนยัน แสดงทุกใบและจำนวนยาของแต่ละใบ"><figcaption>รูปที่ 3-3 หน้าต่างยืนยัน แสดงทุกใบและจำนวนยาของแต่ละใบ</figcaption></figure><ol class="steps">
+<li>ตรวจวันที่มารับยาของแต่ละใบเทียบกับวันนัดพบแพทย์</li>
+<li>ตรวจจำนวนยา โดยเฉพาะยาที่มีป้าย <b>กรอกจำนวนเอง</b></li>
+<li>แก้จำนวนของใบ Refill ได้ในช่อง ส่วนใบที่ 1 แก้ในหน้านี้ไม่ได้ ให้กด <b>ยกเลิก</b> แล้วกลับไปแก้ที่รายการยา</li>
+<li>กด <b>บันทึก 3 ใบ</b> (ตัวเลขเปลี่ยนตามจำนวนใบ)</li>
+<li>ระบบแจ้งว่าบันทึกใบสั่งยาและใบ Refill แล้ว และสั่งพิมพ์ใบ Refill ทุกใบให้ผู้ป่วย</li>
+</ol><div class="tip">ใบ Refill ทุกใบต้องมียาอย่างน้อย 1 รายการ ถ้าใส่ 0 จนใบไหนไม่เหลือยา ปุ่มบันทึกจะกดไม่ได้</div>
+<h2 id="sec-3-3">3.3 ผู้ป่วยมีใบ Refill รอบก่อนค้างอยู่</h2>
+<p>ถ้าผู้ป่วยยังมีใบ Refill ที่รอแปลงจากรอบก่อน กรอบสีเหลืองจะแสดงใบเหล่านั้น</p><figure><img src="img/d05-confirm-old.png" alt="กรอบเตือนใบ Refill รอบก่อนที่ยังไม่ได้ใช้"><figcaption>รูปที่ 3-4 กรอบเตือนใบ Refill รอบก่อนที่ยังไม่ได้ใช้</figcaption></figure><ul>
+<li>ช่อง <b>ยกเลิกใบเดิมทั้งหมดพร้อมบันทึกครั้งนี้</b> ติ๊กไว้ให้แล้ว เหมาะกับกรณีทั่วไป ผู้ป่วยจะได้ไม่ได้ยาซ้อนกัน</li>
+<li>เอาติ๊กออกเฉพาะเมื่อตั้งใจให้ใช้ใบเดิมต่อ เช่น เป็นยาคนละโรค</li>
+</ul>
+<h2 id="sec-3-4">3.4 ลืมติ๊กก่อนบันทึก</h2>
+<p>เลือกใบสั่งยาของวันนี้ แล้วติ๊ก <b>Refill</b> และกดบันทึกได้ ถ้าช่อง Refill เป็นสีเทา ให้วางเมาส์ที่ช่องเพื่อดูเหตุผล</p><div class="tcap">ตารางที่ 3-1 เหตุผลที่ติ๊ก Refill ไม่ได้</div>
+<table class="grid"><colgroup><col style="width:45%"><col></colgroup><thead><tr><th>ข้อความ</th><th>ทำอย่างไร</th></tr></thead><tbody>
+<tr><td>เพิ่มรายการยาก่อน</td><td>ใบสั่งยายังไม่มียา ให้สั่งยาก่อน</td></tr>
+<tr><td>ใบสั่งยานี้มีใบ Refill แล้ว แก้ไขได้ที่แท็บใบ Refill</td><td>แก้หรือยกเลิกที่แท็บ ใบ Refill ถ้ายกเลิกครบทุกใบแล้วติ๊กใหม่ได้</td></tr>
+<tr><td>ห้องยารับใบสั่งยานี้แล้ว</td><td>ห้องยาเริ่มจัดยาแล้ว ให้ประสานห้องยา</td></tr>
+<tr><td>ใบสั่งยานี้แปลงมาจากใบ Refill</td><td>ใบที่มาจาก Refill ซอยซ้ำไม่ได้</td></tr>
+</tbody></table>
+<h2 id="sec-3-5">3.5 ยาไม่เกิน 2 เดือน</h2>
+<p>ติ๊ก Refill ไว้แต่ยาที่ยาวที่สุดไม่เกิน 2 เดือน ระบบแจ้งว่า <b>ไม่ต้องซอยใบ</b> และบันทึกเป็นใบสั่งยาปกติ ไม่มีหน้าต่างยืนยัน</p><figure><img src="img/d03-no-split.png" alt="ยา 45 วัน ไม่ต้องซอยใบ และเตือนว่ายาหมดก่อนวันนัด" style="width:min(100%,600px)"><figcaption>รูปที่ 3-5 ยา 45 วัน ไม่ต้องซอยใบ และเตือนว่ายาหมดก่อนวันนัด</figcaption></figure>
+
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch4">4. แพทย์: ดู แก้ไข และยกเลิกใบ Refill</h1>
+<h2 id="sec-4-1">4.1 แท็บใบ Refill</h2>
+<p>อยู่ด้านขวาบนของหน้าลงบันทึกสั่งยา แสดงใบ Refill ของผู้ป่วยพร้อมสถานะ</p><figure><img src="img/d06-refill-tab.png" alt="แท็บใบ Refill แต่ละใบมีปุ่มพิมพ์ แก้ไข และยกเลิก" style="width:min(100%,600px)"><figcaption>รูปที่ 4-1 แท็บใบ Refill แต่ละใบมีปุ่มพิมพ์ แก้ไข และยกเลิก</figcaption></figure><p>ปุ่มแก้ไขและยกเลิกมีเฉพาะใบที่ <b>รอแปลง</b> ใบที่แปลงแล้วพิมพ์ได้อย่างเดียว ใบที่ยกเลิกแล้วพิมพ์ไม่ได้</p>
+<h2 id="sec-4-2">4.2 แก้วันที่หรือจำนวน</h2>
+<figure><img src="img/d07-edit.png" alt="หน้าต่างแก้ไขใบ Refill" style="width:min(100%,620px)"><figcaption>รูปที่ 4-2 หน้าต่างแก้ไขใบ Refill</figcaption></figure><ol class="steps">
+<li>กดปุ่มแก้ไขที่ใบที่ต้องการ</li>
+<li>แก้ <b>วันที่มารับยา</b> จำนวนวัน หรือจำนวนยา ใส่ 0 เมื่อไม่ต้องการยาตัวนั้นในใบนี้</li>
+<li>กด <b>บันทึกการแก้ไข</b></li>
+<li>พิมพ์ใบใหม่ให้ผู้ป่วย และขอใบเดิมคืน</li>
+</ol><p>วันที่มารับยาเลือกย้อนหลังไม่ได้ และห้ามตรงกับใบอื่นในชุดเดียวกัน</p>
+<h2 id="sec-4-3">4.3 ยกเลิกใบ Refill</h2>
+<figure><img src="img/d08-cancel.png" alt="หน้าต่างยกเลิก ต้องระบุเหตุผล" style="width:min(100%,480px)"><figcaption>รูปที่ 4-3 หน้าต่างยกเลิก ต้องระบุเหตุผล</figcaption></figure><ol class="steps">
+<li>กดปุ่มยกเลิกที่ใบที่ต้องการ</li>
+<li>เลือกเหตุผลจากปุ่ม หรือพิมพ์เอง</li>
+<li>กด <b>ยืนยันยกเลิก</b></li>
+<li>แจ้งผู้ป่วยว่าใบที่ถืออยู่ใช้ไม่ได้แล้ว</li>
+</ol><p>การยกเลิกทำทีละใบ ถ้าต้องการหยุดทั้งชุดให้ยกเลิกทุกใบที่ยังรอแปลง</p>
+<h2 id="sec-4-4">4.4 แก้หรือลบใบสั่งยาใบที่ 1</h2>
+<p>เมื่อแก้ใบที่ 1 หลังซอยใบแล้ว ใบ Refill จะไม่เปลี่ยนตาม ระบบเตือนเมื่อยาที่หยุดหรือเปลี่ยนวิธีใช้ยังอยู่ในใบ Refill แล้วพาไปที่แท็บใบ Refill</p><figure><img src="img/d09-edit-warning.png" alt="เตือนว่าใบ Refill ยังเป็นยาชุดเดิม" style="width:min(100%,480px)"><figcaption>รูปที่ 4-4 เตือนว่าใบ Refill ยังเป็นยาชุดเดิม</figcaption></figure><div class="warn">ถ้าตั้งใจหยุดยาถาวร ต้องแก้ใบ Refill ที่เหลือด้วย ไม่เช่นนั้นผู้ป่วยจะได้ยาตัวนั้นอีกในรอบถัดไป</div><p>เมื่อลบใบที่ 1 ทั้งใบ ใบ Refill ที่ยังรอแปลงของใบนั้นถูกยกเลิกด้วย หน้าต่างยืนยันการลบจะบอกจำนวนใบก่อน</p>
+
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch5">5. เภสัชกร: รับผู้ป่วย Refill</h1>
+<h2 id="sec-5-1">5.1 ก่อนเริ่ม</h2>
+<ul>
+<li>ผู้ป่วยต้องเปิด Visit ของวันนี้แล้ว จะเป็นคลินิกใดก็ได้</li>
+<li>ใน Visit ต้องมีแพทย์ผู้สั่ง ถ้ายังว่าง ปุ่ม ดึงใบ Refill จะกดไม่ได้</li>
+<li>ต้องไม่มียาค้างในหน้าจอที่ยังไม่บันทึก</li>
+</ul>
+<h2 id="sec-5-2">5.2 ดึงใบ Refill</h2>
+<p><span class="who">เภสัชกร</span> งานเภสัชกรรม › ห้องยาผู้ป่วยนอก › 14.2 ลงบันทึกการจ่ายยา</p><figure><img src="img/p01-pharmacy-page.png" alt="หน้าลงบันทึกการจ่ายยา ปุ่ม ดึงใบ Refill มีตัวเลขบอกจำนวนใบที่รอแปลง"><figcaption>รูปที่ 5-1 หน้าลงบันทึกการจ่ายยา ปุ่ม ดึงใบ Refill มีตัวเลขบอกจำนวนใบที่รอแปลง</figcaption></figure><ol class="steps">
+<li>ค้นหาผู้ป่วย แล้วกด <b>ดึงใบ Refill</b></li>
+<li>ระบบเลือกใบที่ใกล้วันนี้ที่สุดไว้ให้ เทียบกับใบที่ผู้ป่วยถือมา เช่น 2/3</li>
+<li>ตรวจรายการยาและแถบแจ้งวัน แล้วกด <b>นำเข้าใบสั่งยา</b></li>
+</ol><figure><img src="img/p02-select.png" alt="หน้าต่างเลือกใบ Refill ผู้ป่วยมาตรงวัน"><figcaption>รูปที่ 5-2 หน้าต่างเลือกใบ Refill ผู้ป่วยมาตรงวัน</figcaption></figure>
+<h2 id="sec-5-3">5.3 ผู้ป่วยมาก่อนหรือเลยวัน</h2>
+<div class="tcap">ตารางที่ 5-1 แถบแจ้งวันในหน้าต่างเลือกใบ Refill</div>
+<table class="grid"><colgroup><col style="width:38%"><col></colgroup><thead><tr><th>ข้อความ</th><th>ความหมายและสิ่งที่ควรทำ</th></tr></thead><tbody>
+<tr><td>ตรงวัน Refill</td><td>จ่ายได้ตามปกติ</td></tr>
+<tr><td>มาก่อนวัน Refill n วัน · แปลงได้</td><td>จ่ายได้ เภสัชกรพิจารณาว่ายาเดิมเหลือมากหรือไม่</td></tr>
+<tr><td>เลยวัน Refill มา n วัน</td><td>จ่ายได้ ถ้าเกิน 30 วัน ระบบให้ตรวจก่อนว่าผู้ป่วยยังใช้ยาชุดนี้อยู่</td></tr>
+<tr><td>Refill 2/3 ยังรอแปลงอยู่</td><td>มีใบก่อนหน้าที่ยังไม่ได้รับยา ตรวจว่าเลือกถูกใบ</td></tr>
+</tbody></table><figure><img src="img/p03-late.png" alt="ใบที่เลยวันมา 40 วัน"><figcaption>รูปที่ 5-3 ใบที่เลยวันมา 40 วัน</figcaption></figure><figure><img src="img/p04-early.png" alt="มาก่อนวัน และยังมีใบก่อนหน้ารอแปลงอยู่"><figcaption>รูปที่ 5-4 มาก่อนวัน และยังมีใบก่อนหน้ารอแปลงอยู่</figcaption></figure>
+<h2 id="sec-5-4">5.4 ตรวจและบันทึก</h2>
+<figure><img src="img/p05-imported.png" alt="นำเข้าแล้ว มีป้าย Refill 2/3 ข้างเลขใบสั่งยา" style="width:min(100%,600px)"><figcaption>รูปที่ 5-5 นำเข้าแล้ว มีป้าย Refill 2/3 ข้างเลขใบสั่งยา</figcaption></figure><ol class="steps">
+<li>ตรวจยา จำนวน และการแจ้งเตือนแพ้ยาหรือยาตีกัน เหมือนใบสั่งยาทั่วไป</li>
+<li>กด <b>บันทึก</b> ใบ Refill จะเปลี่ยนเป็น <b>แปลงแล้ว</b> เมื่อบันทึกสำเร็จเท่านั้น</li>
+<li>จัดยา จ่ายยา และส่งชำระเงินตามขั้นตอนเดิม ใบสั่งยาที่พิมพ์มีคำว่า Refill 2/3 ที่หัวใบ</li>
+</ol><ul>
+<li>ใบสั่งยา 1 ใบมาจากใบ Refill ได้ใบเดียว</li>
+<li>แพทย์ผู้สั่งในใบสั่งยาเป็นแพทย์ที่สั่ง Refill ไว้ ไม่ใช่แพทย์ของ Visit วันนี้</li>
+<li>ราคาและสิทธิเป็นของวันนี้</li>
+</ul><div class="tip">ดึงผิดใบแต่ยังไม่บันทึก ใบ Refill ยังรอแปลงเหมือนเดิม ถ้าบันทึกไปแล้วให้ลบใบสั่งยาที่แปลง ใบ Refill จะกลับเป็นรอแปลงและดึงใหม่ได้</div>
+
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch6">6. ใบ Refill ที่ผู้ป่วยถือ</h1>
+<h2 id="sec-6-1">6.1 หน้าตาของใบ</h2>
+<figure><img src="img/r01-refill-sheet.png" alt="ใบ Refill ที่พิมพ์ให้ผู้ป่วย"><figcaption>รูปที่ 6-1 ใบ Refill ที่พิมพ์ให้ผู้ป่วย</figcaption></figure><p>หัวใบบอกลำดับใบ วันที่มารับยา และจำนวนวัน ไม่มีราคา เพราะค่าใช้จ่ายคิดในวันที่มารับยา</p>
+<h2 id="sec-6-2">6.2 สิ่งที่ควรบอกผู้ป่วย</h2>
+<ul>
+<li>เก็บใบ Refill ไว้ทุกใบ นำใบที่ถึงกำหนดมาในวันรับยา</li>
+<li>มารับตามวันที่ในใบ ถ้าตรงวันหยุดหรือไม่สะดวก มาก่อนได้</li>
+<li>มาถึงแล้วให้เปิด Visit ก่อนไปห้องยา</li>
+<li>ถ้ามีอาการผิดปกติ แพ้ยา หรือแพทย์ที่อื่นเปลี่ยนยา ให้แจ้งก่อนรับยา</li>
+<li>ใบหาย แจ้งเจ้าหน้าที่ได้ ข้อมูลอยู่ในระบบ</li>
+</ul>
+
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch7">7. ปัญหาที่พบบ่อย</h1>
+<h2 id="sec-7-1">7.1 แพทย์</h2>
+<div class="tcap">ตารางที่ 7-1 ปัญหาที่แพทย์พบบ่อย</div>
+<table class="grid"><colgroup><col style="width:38%"><col></colgroup><thead><tr><th>อาการ</th><th>สาเหตุและวิธีแก้</th></tr></thead><tbody>
+<tr><td>ไม่เห็นช่อง Refill</td><td>ช่องนี้มีเฉพาะหน้าสั่งยาผู้ป่วยนอกของแพทย์</td></tr>
+<tr><td>ช่อง Refill เป็นสีเทา</td><td>วางเมาส์ที่ช่องเพื่อดูเหตุผล แล้วดูตารางที่ 3-1</td></tr>
+<tr><td>กดบันทึกแล้วขึ้นว่าไม่พบการวินิจฉัยโรค</td><td>ลงการวินิจฉัยโรคก่อน แล้วบันทึกใหม่</td></tr>
+<tr><td>ติ๊กแล้วไม่มีหน้าต่างยืนยัน</td><td>ยาที่ยาวที่สุดไม่เกิน 2 เดือน ระบบบันทึกเป็นใบสั่งยาปกติ</td></tr>
+<tr><td>ใบ Refill ไม่มีปุ่มแก้ไข</td><td>ใบนั้นแปลงแล้วหรือยกเลิกแล้ว</td></tr>
+<tr><td>ผู้ป่วยต้องเปลี่ยนยาก่อนถึงรอบ Refill</td><td>ยกเลิกหรือแก้ใบที่เหลือ หรือสั่งยาชุดใหม่แบบ Refill แล้วให้ระบบยกเลิกใบเดิม</td></tr>
+</tbody></table>
+<h2 id="sec-7-2">7.2 เภสัชกร</h2>
+<div class="tcap">ตารางที่ 7-2 ปัญหาที่เภสัชกรพบบ่อย</div>
+<table class="grid"><colgroup><col style="width:38%"><col></colgroup><thead><tr><th>อาการ</th><th>สาเหตุและวิธีแก้</th></tr></thead><tbody>
+<tr><td>ปุ่ม ดึงใบ Refill กดไม่ได้</td><td>มียาในหน้าจอที่ยังไม่บันทึก หรือ Visit ยังไม่มีแพทย์ผู้สั่ง</td></tr>
+<tr><td>ใบ Refill นี้ถูกแปลงจากเครื่องอื่นไปแล้ว</td><td>มีผู้ทำใบนี้ไปแล้ว ให้ดูใบสั่งยาของวันนี้ก่อนดึงใบอื่น</td></tr>
+<tr><td>ใบ Refill นี้ถูกยกเลิกแล้ว</td><td>แพทย์ยกเลิกระหว่างที่เปิดหน้าจออยู่ ให้ดูเหตุผลและสอบถามแพทย์</td></tr>
+<tr><td>ผู้ป่วยถือใบมา แต่จำนวนยาไม่ตรงกับหน้าจอ</td><td>แพทย์แก้ใบหลังพิมพ์ ให้ใช้ข้อมูลในระบบ</td></tr>
+<tr><td>ผู้ป่วยไม่ได้นำใบมา</td><td>ค้นหาผู้ป่วยแล้วดึงใบ Refill ได้ตามปกติ</td></tr>
+<tr><td>ผู้ป่วยเปลี่ยนสิทธิ</td><td>ค่ายาคิดตามสิทธิของวันที่มารับยา ตรวจสิทธิใน Visit วันนี้ให้ถูกต้องก่อนดึงใบ</td></tr>
+</tbody></table>
+
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch8">8. กรณีทดสอบ</h1>
+<h2 id="sec-8-1">8.1 แพทย์สั่งยา</h2>
+<div class="tcap">ตารางที่ 8-1 กรณีทดสอบ การสั่งยา</div>
+<table class="grid tc"><colgroup><col style="width:9%"><col style="width:40%"><col><col style="width:14%"></colgroup><thead><tr><th>รหัส</th><th>ขั้นตอน</th><th>ผลที่ควรได้</th><th>ผล</th></tr></thead><tbody>
+<tr><td>A01</td><td>สั่งยาเม็ดราว 6 เดือน ติ๊ก Refill แล้วบันทึก</td><td>ได้ 3 ใบ ใบละไม่เกิน 2 เดือน พิมพ์ใบ Refill 2 ใบ</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>A02</td><td>สั่งยาไม่เกิน 2 เดือน ติ๊ก Refill แล้วบันทึก</td><td>แจ้งว่าไม่ต้องซอยใบ ได้ใบสั่งยาปกติใบเดียว</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>A03</td><td>สั่งยา 6 เดือนร่วมกับยาปฏิชีวนะ 14 วัน</td><td>ยาปฏิชีวนะอยู่ในใบที่ 1 เท่านั้น</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>A04</td><td>สั่งยาพ่นโดยกรอกจำนวนเอง</td><td>จำนวนรวมทุกใบเท่ากับที่สั่ง และแก้จำนวนในใบ Refill ได้</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>A05</td><td>เลือกวันที่ทำให้วันรับยาตรงเสาร์หรืออาทิตย์</td><td>เลื่อนเป็นวันศุกร์ก่อนหน้า และแสดงว่าเลื่อนจากวันใด</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>A06</td><td>ไม่เลือกวันนัด กรอกจำนวนวันเอง แล้วติ๊ก Refill</td><td>ซอยใบได้ ไม่มีข้อความเรื่องวันนัด</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>A07</td><td>บันทึกใบปกติก่อน แล้วกลับมาติ๊ก Refill ในใบเดิม</td><td>ซอยใบได้ ถ้าห้องยายังไม่รับใบ</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>A08</td><td>สั่งแบบ Refill ให้ผู้ป่วยที่มีใบรอบก่อนค้างอยู่</td><td>กรอบเตือนแสดงใบเดิม บันทึกแล้วใบเดิมเป็น ยกเลิก</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+</tbody></table>
+<h2 id="sec-8-2">8.2 แพทย์แก้ไขและยกเลิก</h2>
+<div class="tcap">ตารางที่ 8-2 กรณีทดสอบ การแก้ไขและยกเลิก</div>
+<table class="grid tc"><colgroup><col style="width:9%"><col style="width:40%"><col><col style="width:14%"></colgroup><thead><tr><th>รหัส</th><th>ขั้นตอน</th><th>ผลที่ควรได้</th><th>ผล</th></tr></thead><tbody>
+<tr><td>B01</td><td>แก้วันที่และจำนวนของใบ 2/3 แล้วพิมพ์ใหม่</td><td>ใบที่พิมพ์ตรงกับที่แก้</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>B02</td><td>แก้วันที่ของใบ 2/3 ให้ตรงกับใบ 3/3</td><td>ระบบไม่ให้บันทึก</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>B03</td><td>ยกเลิกใบ 3/3 โดยไม่ใส่เหตุผล แล้วใส่เหตุผล</td><td>ครั้งแรกไม่ให้ยกเลิก ครั้งที่สองยกเลิกได้และแสดงเหตุผล</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>B04</td><td>เอายา 1 ตัวออกจากใบที่ 1 แล้วบันทึก</td><td>เตือนว่าใบ Refill ยังเป็นยาชุดเดิม และพาไปแท็บใบ Refill</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>B05</td><td>ลบใบที่ 1 ทั้งใบ</td><td>แจ้งจำนวนใบ Refill ที่จะยกเลิก และใบเหล่านั้นเป็น ยกเลิก</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+</tbody></table>
+<h2 id="sec-8-3">8.3 ห้องยา</h2>
+<div class="tcap">ตารางที่ 8-3 กรณีทดสอบ ห้องยา</div>
+<table class="grid tc"><colgroup><col style="width:9%"><col style="width:40%"><col><col style="width:14%"></colgroup><thead><tr><th>รหัส</th><th>ขั้นตอน</th><th>ผลที่ควรได้</th><th>ผล</th></tr></thead><tbody>
+<tr><td>C01</td><td>เปิด Visit วันรับยา ดึงใบ 2/3 แล้วบันทึก</td><td>ได้ใบสั่งยาใหม่ มีคำว่า Refill 2/3 ใบ Refill เป็น แปลงแล้ว</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>C02</td><td>ตรวจค่ายาในวันตรวจและวันรับยา</td><td>วันตรวจมีเฉพาะใบที่ 1 วันรับยาคิดตามสิทธิของวันนั้น</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>C03</td><td>ดึงใบก่อนถึงวัน</td><td>แจ้งว่ามาก่อนกี่วัน และนำเข้าได้</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>C04</td><td>ดึงใบที่เลยวันเกิน 30 วัน</td><td>เตือนให้ตรวจว่าผู้ป่วยยังใช้ยาชุดนี้อยู่ และนำเข้าได้</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>C05</td><td>ดึงใบ 3/3 ขณะที่ 2/3 ยังรอแปลง</td><td>เตือนว่ายังมีใบก่อนหน้า</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>C06</td><td>เปิดใบเดียวกัน 2 เครื่อง แล้วบันทึกทั้งสองเครื่อง</td><td>เครื่องที่สองบันทึกไม่ได้ และแจ้งว่าแปลงจากเครื่องอื่นแล้ว</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>C07</td><td>แพทย์ยกเลิกใบระหว่างที่เภสัชกรนำเข้าไว้</td><td>บันทึกไม่ได้ และแจ้งว่ายกเลิกแล้ว</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>C08</td><td>ลบใบสั่งยาที่แปลงแล้ว</td><td>ใบ Refill กลับเป็น รอแปลง และดึงใหม่ได้</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+<tr><td>C09</td><td>ผู้ป่วยเปลี่ยนสิทธิก่อนมารับยา</td><td>ค่ายาใช้สิทธิใหม่ของวันที่มารับยา</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
+</tbody></table>
+
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch9">9. ข้อจำกัดของฉบับนี้</h1>
+<ol>
+<li>ฉบับนี้เป็นฉบับร่าง ชื่อปุ่มและข้อความอาจเปลี่ยน จะปรับคู่มือก่อนสอนผู้ใช้</li>
+<li>รูปหน้าจอถ่ายจากโปรแกรม HA.OS รุ่นที่กำลังพัฒนา ใส่ผู้ป่วย แพทย์ คลินิก และยาสมมติ ไม่ได้บันทึกเข้าระบบจริง</li>
+<li>รูปใบ Refill สร้างจากแบบฟอร์มของระบบด้วยข้อมูลสมมติ ตัวอักษรหัวใบและหมายเหตุท้ายใบบางส่วนถูกตัด เพราะข้อความยาวกว่าช่อง ต้องปรับที่แบบฟอร์ม แล้วจะเปลี่ยนรูปในฉบับถัดไป</li>
+<li>ยังไม่ได้ยืนยันวันที่เปิดใช้ในระบบจริงของโรงพยาบาล</li>
+<li>ใช้ได้เฉพาะผู้ป่วยนอก ยังไม่รวมยากลับบ้านของผู้ป่วยใน</li>
+<li>ระบบไม่ตรวจวันหยุดนักขัตฤกษ์เมื่อคำนวณวันที่มารับยา</li>
+</ol>
+
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งาน การสั่งยาแบบ Refill ผู้ป่วยนอก<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+</main>
+<script>
+// ไฮไลต์เมนูข้างตามบทที่กำลังอ่าน
+const items=[...document.querySelectorAll('.side-item[href^="#ch"]')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){items.forEach(i=>i.classList.toggle('active',i.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('h1[id^="ch"]').forEach(h=>io.observe(h));
+</script>
+</body></html>

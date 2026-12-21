@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>รวมคู่มือการใช้งาน — HA.OS</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .hub { max-width: 960px; margin: 0 auto; padding: calc(var(--top-h) + 24px) 24px 48px; }
+  .hub-head { background: var(--paper); border-bottom: 2px solid var(--brand-line); padding: 20px 24px; }
+  .hub-head img { height: 64px; width: auto; max-width: 100%; display: block; margin-bottom: 14px; }
+  .hub-head h1 { margin: 0 0 4px; padding: 0; border: 0; font-size: 26px; }
+  .hub p { text-align: left; }
+  .hub-head p { margin: 0; color: var(--muted); }
+  .hub h2 { margin: 28px 0 10px; }
+  .book { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 24px; margin: 0 0 16px; }
+  .book h3 { font-size: 19px; margin: 0 0 4px; }
+  .book p { margin: 0 0 12px; }
+  .draft { font-size: 12.5px; font-weight: 600; color: #7a4b00; background: #fff3da; border-radius: 4px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; }
+  .roles { width: 100%; border-collapse: collapse; }
+  .roles th { width: 210px; text-align: left; font-weight: 600; vertical-align: top; padding: 7px 12px 7px 0; border-top: 1px solid #e5e7eb; }
+  .roles td { padding: 7px 0; border-top: 1px solid #e5e7eb; }
+  .roles a { display: inline-block; margin-right: 18px; }
+  @media (max-width: 600px) {
+    .hub { padding-left: 12px; padding-right: 12px; } .book, .hub-head { padding: 16px; }
+    .roles th, .roles td { display: block; width: auto; } .roles th { padding-bottom: 0; } .roles td { border: 0; padding-top: 2px; }
+    .roles a { display: block; padding: 5px 0; }
+  }
+</style>
+</head><body>
+<header class="topbar"><span>รวมคู่มือการใช้งาน HA.OS</span></header>
+<main class="hub">
+<div class="hub-head">
+  <img src="assets/brand/logo.jpg" alt="Ayodia">
+  <h1>รวมคู่มือการใช้งาน HA.OS</h1>
+  <p>โรงพยาบาลนครปฐม · กดชื่อคู่มือเพื่ออ่านทั้งเล่ม หรือกดบทที่ตรงกับหน้าที่ของคุณ</p>
+</div>
+
+<h2>ผู้ป่วยนอก</h2>
+
+<!-- เพิ่มคู่มือใหม่: วางโฟลเดอร์ของเล่มนั้นไว้ข้างไฟล์นี้ แล้วคัดลอก <section class="book"> หนึ่งก้อนไปแก้ -->
+<section class="book">
+  <h3><a href="opd-refill/index.html">การสั่งยาแบบ Refill ผู้ป่วยนอก</a><span class="draft">ฉบับร่าง</span></h3>
+  <p>แพทย์สั่งยาครั้งเดียว ผู้ป่วยมารับยาเป็นรอบ รอบละไม่เกิน 2 เดือน</p>
+  <table class="roles"><tbody>
+    <tr><th>แพทย์</th><td><a href="opd-refill/index.html#ch3">สั่งยาแบบ Refill</a><a href="opd-refill/index.html#ch4">ดู แก้ไข และยกเลิกใบ</a></td></tr>
+    <tr><th>เภสัชกร</th><td><a href="opd-refill/index.html#ch5">รับผู้ป่วย Refill</a><a href="opd-refill/index.html#ch6">ใบ Refill ที่ผู้ป่วยถือ</a></td></tr>
+    <tr><th>ผู้สอนและผู้ทดสอบ</th><td><a href="opd-refill/index.html#ch2">กติกาการซอยใบ</a><a href="opd-refill/index.html#ch7">ปัญหาที่พบบ่อย</a><a href="opd-refill/index.html#ch8">กรณีทดสอบ</a></td></tr>
+  </tbody></table>
+</section>
+
+<section class="book">
+  <h3><a href="new-queue/index.html">ระบบคิวผู้ป่วยนอกแบบใหม่</a><span class="draft">ฉบับร่าง</span></h3>
+  <p>บัตรคิว Walk-in กำหนดห้องแพทย์ บัตรคิวห้องตรวจ จอ TV งานออนไลน์ และหน้าจอผู้ป่วยบนมือถือ</p>
+  <table class="roles"><tbody>
+    <tr><th>เวชระเบียน</th><td><a href="new-queue/index.html#ch3">ออกบัตรคิว Walk-in</a><a href="new-queue/index.html#ch4">เปิด Visit</a></td></tr>
+    <tr><th>หน้าห้องตรวจ</th><td><a href="new-queue/index.html#ch5">กำหนดห้องแพทย์วันนี้</a><a href="new-queue/index.html#ch6">ออกบัตรคิวห้องตรวจ</a><a href="new-queue/index.html#ch7">เรียกคิวเข้าห้องตรวจ</a></td></tr>
+    <tr><th>งานออนไลน์</th><td><a href="new-queue/index.html#ch8">คำขอทำบัตรและขอนัด</a><a href="new-queue/index.html#ch9">หน้าจอผู้ป่วยบนมือถือ</a></td></tr>
+    <tr><th>ผู้ดูแลระบบและผู้ทดสอบ</th><td><a href="new-queue/index.html#ch2">การตั้งค่า</a><a href="new-queue/index.html#ch10">ปัญหาที่พบบ่อย</a><a href="new-queue/index.html#ch11">กรณีทดสอบ</a></td></tr>
+  </tbody></table>
+</section>
+</main>
+</body></html>
