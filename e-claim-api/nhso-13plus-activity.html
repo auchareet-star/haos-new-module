@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activity Diagram 13Plus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f5f6f8; --paper:#ffffff; --ink:#16233a; --fg:#2c3546; --muted:#667085; --line:#dfe3ea; --soft:#eef1f6;
+  --accent:#0f6e6a; --accent-soft:#e2f1ef; --lane-a:#fbfcfd; --lane-b:#f3f5f8; --ext:#eef4fb; --ext-line:#2c5fa8;
+  --dec:#fff6e6; --dec-line:#b26a00; --bad:#c23b32;
+  --f-display:"Anuphan","Noto Sans Thai",Tahoma,sans-serif;
+  --f-body:"IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f141d; --paper:#171e2a; --ink:#e8edf6; --fg:#cdd5e2; --muted:#93a0b4; --line:#2c3647; --soft:#1e2734;
+  --accent:#4fc1b8; --accent-soft:#143532; --lane-a:#131a25; --lane-b:#18202d; --ext:#16233a; --ext-line:#86b0ee;
+  --dec:#2e2412; --dec-line:#f0b14a; --bad:#ef7d74; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0f141d; --paper:#171e2a; --ink:#e8edf6; --fg:#cdd5e2; --muted:#93a0b4; --line:#2c3647; --soft:#1e2734;
+  --accent:#4fc1b8; --accent-soft:#143532; --lane-a:#131a25; --lane-b:#18202d; --ext:#16233a; --ext-line:#86b0ee;
+  --dec:#2e2412; --dec-line:#f0b14a; --bad:#ef7d74; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 var(--f-body);padding:0 16px 64px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;gap:48px}
+h1,h2,h3{font-family:var(--f-display);color:var(--ink);margin:0;line-height:1.3}
+h1{font-size:clamp(28px,4.4vw,38px)}
+h2{font-size:24px}
+p{margin:0}
+.eyebrow{font:500 12.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+code{font-family:var(--f-mono);font-size:.85em;background:var(--soft);border-radius:4px;padding:1px 5px;color:var(--ink)}
+header.top{padding-block:40px 24px;display:grid;gap:12px;border-bottom:1px solid var(--line)}
+.lead{font-size:18px;max-width:68ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{font-size:14px;text-decoration:none;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 12px}
+section{display:grid;gap:14px;min-width:0}
+.dg{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.dg svg{display:block;min-width:1040px;width:100%;height:auto}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.note b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);align-items:center}
+.legend svg{vertical-align:middle}
+/* svg */
+svg text{font-family:var(--f-body);fill:var(--ink)}
+.lane-h{font:600 15px var(--f-display);fill:var(--ink)}
+.lane-sub{font:400 12px var(--f-body);fill:var(--muted)}
+.act{fill:var(--paper);stroke:var(--ink);stroke-width:1.3}
+.act.ext{fill:var(--ext);stroke:var(--ext-line)}
+.dec{fill:var(--dec);stroke:var(--dec-line);stroke-width:1.3}
+.edge{fill:none;stroke:var(--muted);stroke-width:1.4}
+.elab{font:500 12px var(--f-body);fill:var(--accent)}
+.elab-bg{fill:var(--paper)}
+.start{fill:var(--ink)}
+.endo{fill:none;stroke:var(--ink);stroke-width:1.6}
+.ntext{font-size:13px}
+.dtext{font-size:12.5px}
+.notebox{fill:var(--soft);stroke:var(--line)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">HA.OS · E-Claim API · Activity Diagram</p>
+  <h1>Flow ส่งเบิก 13Plus เข้า NHSO Digital Platform</h1>
+  <p class="lead">แผนภาพกิจกรรมแบบ swimlane 3 ชุด ได้แก่ ส่งข้อมูลรอบเบิก, ติดตามสถานะ และแก้ไข/ยกเลิก/ส่งใหม่ ใช้คู่กับ Implementation plan และ Wireframe</p>
+  <nav class="toc"><a href="#a">A. ส่งข้อมูล</a><a href="#b">B. ติดตามสถานะ</a><a href="#c">C. แก้ไขและส่งใหม่</a><a href="nhso-13plus-imp-plan.html">Implementation plan</a><a href="nhso-13plus-wireframe.html">Wireframe</a></nav>
+  <div class="legend">
+    <span><svg width="16" height="16"><circle cx="8" cy="8" r="7" class="start"/></svg> เริ่ม</span>
+    <span><svg width="18" height="18"><circle cx="9" cy="9" r="8" class="endo"/><circle cx="9" cy="9" r="5" class="start"/></svg> จบ</span>
+    <span><svg width="34" height="18"><rect x="1" y="1" width="32" height="16" rx="6" class="act"/></svg> กิจกรรมใน HA.OS / ผู้ใช้</span>
+    <span><svg width="34" height="18"><rect x="1" y="1" width="32" height="16" rx="6" class="act ext"/></svg> ฝั่ง สปสช.</span>
+    <span><svg width="26" height="18"><path d="M13 1 L25 9 L13 17 L1 9 Z" class="dec"/></svg> จุดตัดสินใจ</span>
+  </div>
+</header>
+
+<section id="a">
+  <p class="eyebrow">A</p><h2>ส่งข้อมูลรอบเบิก</h2>
+  <p class="muted">เริ่มจากเจ้าหน้าที่ปิดรอบ ตรวจก่อนส่ง แล้วส่ง ระบบจะ sign-on เฉพาะเมื่อไม่มี token หรือ token ใกล้หมดอายุ</p>
+  <div class="dg" id="dgA"></div>
+  <div class="notes">
+    <div class="note"><b>ข้อมูลไม่ครบ</b> ระบบไม่ส่ง visit นั้นออกไปเลย เพื่อไม่ให้เปลือง SEQ และไม่ไปโดน "Seq ซ้ำ" ตอนส่งใหม่</div>
+    <div class="note"><b>Retry</b> ใช้เฉพาะกรณี timeout / 429 / 5xx สูงสุด 3 ครั้ง และสร้าง request-id ใหม่ทุกครั้ง ส่วน 400 (type ผิด) จะไม่ retry แต่บันทึกเป็น INVALID</div>
+    <div class="note"><b>SAVED</b> แปลว่า สปสช. รับข้อมูลเข้าระบบแล้ว ยังไม่ได้แปลว่าผ่านการตรวจสอบ ผลตรวจจริงมาจากแผนภาพ B</div>
+  </div>
+</section>
+
+<section id="b">
+  <p class="eyebrow">B</p><h2>ติดตามสถานะ</h2>
+  <p class="muted">Batch ทำงานทุก 3 ชม. หรือเจ้าหน้าที่กด "ติดตามตอนนี้" จากหน้าติดตามสถานะ</p>
+  <div class="dg" id="dgB"></div>
+  <div class="notes">
+    <div class="note"><b>สถานะที่ยังไม่จบ</b> คือ 1, 2, 3, 4, 5, 7, 8 ส่วนสถานะ 0 (ยกเลิก) และ 6 (โอนเงินสำเร็จ) ถือว่าจบแล้ว และจะไม่ถูกดึงมาติดตามอีก</div>
+    <div class="note"><b>สถานะ 3 ไม่ผ่านการตรวจสอบ</b> ระบบเก็บ result[] ไว้ แล้วไปแสดงในการ์ดสถานะ 3 ของหน้าติดตามสถานะ ขั้นตอนต่อไปคือแผนภาพ C</div>
+    <div class="note"><b>details</b> เรียกเฉพาะสถานะ 5/6 เพื่อเก็บยอดจ่ายรายรายการไว้ทำรายงานกระทบยอด</div>
+  </div>
+</section>
+
+<section id="c">
+  <p class="eyebrow">C</p><h2>แก้ไข ยกเลิก และส่งใหม่</h2>
+  <p class="muted">ใช้เมื่อ สปสช. ตรวจแล้วไม่ผ่าน หรือ รพ. ต้องการแก้ข้อมูลที่ส่งไปแล้ว</p>
+  <div class="dg" id="dgC"></div>
+  <div class="notes">
+    <div class="note"><b>ยกเลิกได้</b> เฉพาะ recordStatus 1, 3, 6, 8 ตามสเปก ถ้าเป็นสถานะอื่นระบบจะข้ามรายการนั้นและแจ้งให้ทราบก่อนยืนยัน</div>
+    <div class="note"><b>ประวัติไม่หาย</b> ส่งใหม่จะเพิ่มแถวใหม่ใน TB_NHSODP_SUBMISSIONS แล้วตั้ง IsCurrent ของแถวเก่าเป็น 0</div>
+    <div class="note"><b>SEQ ตอนส่งใหม่</b> ยังรอ สปสช. ยืนยันว่าใช้ SEQ เดิมได้หรือไม่ (คำถามค้างข้อ 2 ในแผน)</div>
+  </div>
+</section>
+
+<footer>อ้างอิง API Specification 13Plus V1.3.5.1-draft · จัดทำ 17/11/2569 · ชื่อตาราง/สถานะตรงกับ Implementation plan</footer>
+</div>
+
+<script>
+/* Tiny swimlane activity-diagram renderer: nodes sit on (lane,row); edges route orthogonally. */
+const LANES = [
+  ['เจ้าหน้าที่เบิก','หน้าจอ HA.OS'],
+  ['HA.OS API','WebAPI + Business'],
+  ['HA.OS Batch','Job ตามรอบเวลา'],
+  ['NHSO Digital Platform','สปสช.']
+];
+const W = 260, H = 76, TOP = 64, AW = 204, DW = 168, DH = 62;
+const NS = 'http://www.w3.org/2000/svg';
+
+function draw(el, nodes, edges, rows){
+  const width = W * LANES.length, height = TOP + rows * H + 24;
+  const P = [];
+  const at = n => ({ x: n.lane * W + W/2 + (n.dx||0), y: TOP + n.row * H + H/2 });
+  const lines = t => t.split('\n');
+  const box = n => {
+    const c = at(n), L = lines(n.t||'');
+    if (n.k === 'start') return {...c, w:18, h:18};
+    if (n.k === 'end') return {...c, w:22, h:22};
+    if (n.k === 'dec') return {...c, w:DW, h:DH};
+    return {...c, w:n.w||AW, h:Math.max(40, 18 * L.length + 16)};
+  };
+  const N = {}; nodes.forEach(n => N[n.id] = {...n, b: box(n)});
+
+  /* lanes */
+  LANES.forEach((l,i) => {
+    P.push(`<rect x="${i*W}" y="0" width="${W}" height="${height}" fill="var(${i===3?'--ext':i%2?'--lane-b':'--lane-a'})" opacity="${i===3?.55:1}"/>`);
+    P.push(`<line x1="${i*W}" y1="0" x2="${i*W}" y2="${height}" stroke="var(--line)"/>`);
+    P.push(`<text x="${i*W+W/2}" y="26" text-anchor="middle" class="lane-h">${l[0]}</text><text x="${i*W+W/2}" y="44" text-anchor="middle" class="lane-sub">${l[1]}</text>`);
+  });
+  P.push(`<line x1="0" y1="54" x2="${width}" y2="54" stroke="var(--line)"/>`);
+
+  /* edges */
+  const pt = (b, side) => side==='L' ? [b.x-b.w/2, b.y] : side==='R' ? [b.x+b.w/2, b.y] : side==='T' ? [b.x, b.y-b.h/2] : [b.x, b.y+b.h/2];
+  edges.forEach(([f, t, lab, opt={}]) => {
+    const a = N[f].b, b = N[t].b; let d, lp;
+    if (opt.gutter){                       /* exit side, run along a gutter, enter target side */
+      const s = opt.gutter, [x1,y1] = pt(a, s), [x2,y2] = pt(b, s);
+      const gx = s==='R' ? Math.max(x1, x2) + (opt.off||26) : Math.min(x1, x2) - (opt.off||26);
+      d = `M${x1},${y1} H${gx} V${y2} H${x2}`; lp = [x1 + (s==='R'?8:-8), y1 - 7, s==='R'?'start':'end'];
+    } else if (opt.side){                  /* exit decision side, then down/up into target */
+      const [x1,y1] = pt(a, opt.side), down = b.y > a.y;
+      const [x2,y2] = pt(b, down ? 'T' : 'B');
+      d = `M${x1},${y1} H${x2} V${y2}`; lp = [x1 + (opt.side==='R'?8:-8), y1 - 7, opt.side==='R'?'start':'end'];
+    } else {                               /* bottom -> top, jog in the gap above the target */
+      const [x1,y1] = pt(a, 'B'), [x2,y2] = pt(b, 'T');
+      if (Math.abs(x1-x2) < 1) { d = `M${x1},${y1} V${y2}`; }
+      else { const my = y2 - 14; d = `M${x1},${y1} V${my} H${x2} V${y2}`; }
+      lp = [x1 + 8, y1 + 15, 'start'];
+    }
+    P.push(`<path d="${d}" class="edge" marker-end="url(#ah-${el.id})"/>`);
+    if (lab){
+      const tw = lab.length * 6.6 + 8, x = lp[2]==='start' ? lp[0]-3 : lp[0]-tw+3;
+      P.push(`<rect x="${x}" y="${lp[1]-12}" width="${tw}" height="16" rx="3" class="elab-bg"/><text x="${lp[0]}" y="${lp[1]}" text-anchor="${lp[2]}" class="elab">${lab}</text>`);
+    }
+  });
+
+  /* nodes */
+  Object.values(N).forEach(n => {
+    const b = n.b, L = lines(n.t||'');
+    if (n.k === 'start') { P.push(`<circle cx="${b.x}" cy="${b.y}" r="9" class="start"/>`); if (n.t) P.push(`<text x="${b.x+16}" y="${b.y+4}" class="lane-sub">${n.t}</text>`); return; }
+    if (n.k === 'end') { P.push(`<circle cx="${b.x}" cy="${b.y}" r="11" class="endo"/><circle cx="${b.x}" cy="${b.y}" r="7" class="start"/>`); if (n.t) P.push(`<text x="${b.x+18}" y="${b.y+4}" class="lane-sub">${n.t}</text>`); return; }
+    if (n.k === 'dec') {
+      P.push(`<path d="M${b.x} ${b.y-b.h/2} L${b.x+b.w/2} ${b.y} L${b.x} ${b.y+b.h/2} L${b.x-b.w/2} ${b.y} Z" class="dec"/>`);
+      L.forEach((s,i) => P.push(`<text x="${b.x}" y="${b.y + 4 + (i-(L.length-1)/2)*15}" text-anchor="middle" class="dtext">${s}</text>`));
+      return;
+    }
+    P.push(`<rect x="${b.x-b.w/2}" y="${b.y-b.h/2}" width="${b.w}" height="${b.h}" rx="10" class="act ${n.lane===3?'ext':''}"/>`);
+    L.forEach((s,i) => P.push(`<text x="${b.x}" y="${b.y + 5 + (i-(L.length-1)/2)*18}" text-anchor="middle" class="ntext">${s}</text>`));
+  });
+
+  el.innerHTML = `<svg viewBox="0 0 ${width} ${height}" xmlns="${NS}" role="img" aria-label="${el.dataset.label||''}">
+    <defs><marker id="ah-${el.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+    ${P.join('')}</svg>`;
+}
+
+/* ---------- A. ส่งข้อมูลรอบเบิก ---------- */
+draw(document.getElementById('dgA'), [
+  {id:'s',  k:'start', lane:0, row:0},
+  {id:'a1', lane:0, row:1, t:'ปิดรอบส่งเบิก'},
+  {id:'a2', lane:0, row:2, t:'กด "ตรวจ 13Plus"'},
+  {id:'a3', lane:1, row:3, t:'สร้าง JSON 13F+\nทีละ visit (SEQ)'},
+  {id:'d1', k:'dec', lane:1, row:4, t:'ข้อมูลครบ\nทุก visit?'},
+  {id:'a4', lane:0, row:5, t:'ดูรายการที่ขาดข้อมูล\nพร้อมวิธีแก้ (S2)'},
+  {id:'d2', k:'dec', lane:0, row:6, t:'แก้ข้อมูลก่อน หรือ\nส่งเฉพาะที่พร้อม?'},
+  {id:'a5', lane:0, row:7, dx:-0, t:'แก้ master / visit'},
+  {id:'a6', lane:0, row:8, t:'กด "ส่ง 13Plus"'},
+  {id:'d3', k:'dec', lane:1, row:9, t:'มี token ที่ยัง\nไม่หมดอายุ?'},
+  {id:'a7', lane:1, row:10, t:'sign-on: เข้ารหัส header\nRSA-OAEP SHA-256'},
+  {id:'a8', lane:3, row:11, t:'ตรวจ source-id / key\nและ client_secret → token'},
+  {id:'a10',lane:1, row:12, t:'เก็บ token · แบ่งชุดละ 50\nสร้าง request-id'},
+  {id:'a11',lane:1, row:13, t:'POST create-std-data'},
+  {id:'a12',lane:3, row:14, t:'ตรวจ format / type\nตอบ SAVED / INVALID ราย SEQ'},
+  {id:'d5', k:'dec', lane:1, row:15, t:'HTTP สำเร็จ?'},
+  {id:'a13',lane:1, row:16, t:'บันทึก uid + ผล\nSUBMISSIONS / API_LOGS'},
+  {id:'d4', k:'dec', lane:1, row:17, t:'เหลือชุด\nถัดไป?'},
+  {id:'a14',lane:0, row:18, t:'ดูผล SAVED / INVALID (S3)'},
+  {id:'e',  k:'end', lane:0, row:19, t:'ต่อที่แผนภาพ B'}
+], [
+  ['s','a1'], ['a1','a2'], ['a2','a3'], ['a3','d1'],
+  ['d1','a4','ไม่ครบ',{side:'L'}],
+  ['d1','a6','ครบ',{gutter:'R', off:20}],
+  ['a4','d2'],
+  ['d2','a5','แก้ข้อมูล'],
+  ['a5','a2','',{gutter:'L', off:22}],
+  ['d2','a6','ส่งที่พร้อม',{gutter:'R', off:14}],
+  ['a6','d3'],
+  ['d3','a7','ไม่มี / ใกล้หมด'],
+  ['d3','a10','มี',{gutter:'R', off:24}],
+  ['a7','a8'], ['a8','a10'], ['a10','a11'], ['a11','a12'], ['a12','d5'],
+  ['d5','a11','timeout / 429 / 5xx → retry ≤3',{gutter:'L', off:24}],
+  ['d5','a13','สำเร็จ'],
+  ['a13','d4'],
+  ['d4','a11','มี',{gutter:'R', off:22}],
+  ['d4','a14','ไม่มี',{side:'L'}],
+  ['a14','e']
+], 20);
+
+/* ---------- B. ติดตามสถานะ ---------- */
+draw(document.getElementById('dgB'), [
+  {id:'s',  k:'start', lane:2, row:0, t:'ทุก 3 ชม.'},
+  {id:'s2', k:'start', lane:0, row:0},
+  {id:'u1', lane:0, row:1, t:'กด "ติดตามตอนนี้" (S4)'},
+  {id:'b1', lane:2, row:1, t:'ดึงรายการ IsCurrent = 1\nที่สถานะยังไม่จบ'},
+  {id:'b2', lane:2, row:2, t:'จัดกลุ่มละไม่เกิน 100 uid'},
+  {id:'b3', lane:2, row:3, t:'POST status-tracks'},
+  {id:'b4', lane:3, row:4, t:'ตอบ recordStatus, statusCode\npaymentStatus, result[]'},
+  {id:'b5', lane:2, row:5, t:'อัปเดต SUBMISSIONS\n+ RESULTS'},
+  {id:'d1', k:'dec', lane:2, row:6, t:'recordStatus\nเป็น 5 หรือ 6?'},
+  {id:'b6', lane:2, row:7, t:'POST status-tracks/details'},
+  {id:'b7', lane:3, row:8, t:'ตอบ claimItems\nclaimSummary'},
+  {id:'b8', lane:2, row:9, t:'เก็บ CLAIM_ITEMS\nสถานะ 6 → หยุดติดตาม'},
+  {id:'d2', k:'dec', lane:2, row:10, t:'เหลือกลุ่ม\nถัดไป?'},
+  {id:'b9', lane:0, row:11, t:'หน้า S4 แสดงการ์ดสถานะ\nสถานะ 3 → ไปแผนภาพ C'},
+  {id:'e',  k:'end', lane:0, row:12}
+], [
+  ['s','b1'], ['s2','u1'], ['u1','b2','เฉพาะที่เลือก'], ['b1','b2'], ['b2','b3'], ['b3','b4'], ['b4','b5'], ['b5','d1'],
+  ['d1','b6','ใช่'],
+  ['d1','d2','ไม่ใช่',{gutter:'L', off:24}],
+  ['b6','b7'], ['b7','b8'], ['b8','d2'],
+  ['d2','b3','มี',{gutter:'R', off:26}],
+  ['d2','b9','ไม่มี'],
+  ['b9','e']
+], 13);
+
+/* ---------- C. แก้ไข ยกเลิก ส่งใหม่ ---------- */
+draw(document.getElementById('dgC'), [
+  {id:'s',  k:'start', lane:0, row:0},
+  {id:'c1', lane:0, row:1, t:'เปิดหน้าติดตามสถานะ\nกรองสถานะ 3'},
+  {id:'c2', lane:0, row:2, t:'อ่าน result[]\ncode / message / solution'},
+  {id:'c3', lane:0, row:3, t:'แก้ข้อมูลต้นทาง\n(visit / master)'},
+  {id:'c4', lane:0, row:4, t:'เลือกรายการ → ยกเลิก (S5)'},
+  {id:'d1', k:'dec', lane:1, row:5, t:'ยกเลิกได้?\n(1, 3, 6, 8)'},
+  {id:'c5', lane:0, row:6, t:'แจ้ง "ยกเลิกไม่ได้"\nข้ามรายการ'},
+  {id:'c6', lane:1, row:6, t:'PUT create-std-data/cancel'},
+  {id:'e1', k:'end', lane:0, row:7},
+  {id:'c7', lane:3, row:7, t:'ตรวจสถานะ\nตอบ Y / N + E01–E07'},
+  {id:'d2', k:'dec', lane:1, row:8, t:'status = Y?'},
+  {id:'c8', lane:0, row:9, t:'แสดง error E0x'},
+  {id:'c9', lane:1, row:9, t:'CancelledDate = now\nIsCurrent = 0'},
+  {id:'e2', k:'end', lane:0, row:10},
+  {id:'c10',lane:1, row:10, t:'สร้าง JSON ใหม่จากข้อมูลที่แก้\nPOST create-std-data'},
+  {id:'c11',lane:3, row:11, t:'SAVED / INVALID'},
+  {id:'c12',lane:1, row:12, t:'เพิ่มแถว SUBMISSIONS ใหม่\nIsCurrent = 1'},
+  {id:'e3', k:'end', lane:2, row:13, t:'รอ Batch (แผนภาพ B)'}
+], [
+  ['s','c1'], ['c1','c2'], ['c2','c3'], ['c3','c4'], ['c4','d1'],
+  ['d1','c5','ไม่ได้',{side:'L'}],
+  ['d1','c6','ได้'],
+  ['c5','e1'], ['c6','c7'], ['c7','d2'],
+  ['d2','c8','N',{side:'L'}],
+  ['d2','c9','Y'],
+  ['c8','e2'], ['c9','c10'], ['c10','c11'], ['c11','c12'], ['c12','e3']
+], 14);
+</script>
+</body>
+</html>

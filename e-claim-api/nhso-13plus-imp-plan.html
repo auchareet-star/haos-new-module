@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แผนส่งเบิก 13Plus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f5f6f8; --paper:#ffffff; --ink:#16233a; --fg:#2c3546; --muted:#667085; --line:#dfe3ea; --soft:#eef1f6;
+  --accent:#0f6e6a; --accent-soft:#e2f1ef;
+  --ok:#2f8a3e; --ok-soft:#e5f4e7; --warn:#b26a00; --warn-soft:#fff2db; --bad:#c23b32; --bad-soft:#fbe6e4; --info:#2c5fa8; --info-soft:#e4ecf8;
+  --f-display:"Anuphan","Noto Sans Thai",Tahoma,sans-serif;
+  --f-body:"IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f141d; --paper:#171e2a; --ink:#e8edf6; --fg:#cdd5e2; --muted:#93a0b4; --line:#2c3647; --soft:#1e2734;
+  --accent:#4fc1b8; --accent-soft:#143532;
+  --ok:#6cc47a; --ok-soft:#173222; --warn:#f0b14a; --warn-soft:#3a2a10; --bad:#ef7d74; --bad-soft:#3d1c1a; --info:#86b0ee; --info-soft:#1b2a44; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0f141d; --paper:#171e2a; --ink:#e8edf6; --fg:#cdd5e2; --muted:#93a0b4; --line:#2c3647; --soft:#1e2734;
+  --accent:#4fc1b8; --accent-soft:#143532;
+  --ok:#6cc47a; --ok-soft:#173222; --warn:#f0b14a; --warn-soft:#3a2a10; --bad:#ef7d74; --bad-soft:#3d1c1a; --info:#86b0ee; --info-soft:#1b2a44; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 var(--f-body);padding:0 16px 64px}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:52px}
+h1,h2,h3{font-family:var(--f-display);color:var(--ink);margin:0;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,40px)}
+h2{font-size:25px}
+h3{font-size:18px}
+p{margin:0}
+.read{max-width:70ch}
+.eyebrow{font:500 12.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+code{font-family:var(--f-mono);font-size:.85em;background:var(--soft);border-radius:4px;padding:1px 5px;color:var(--ink);word-break:break-word}
+section{display:grid;gap:18px;min-width:0}
+.sec-head{display:grid;gap:6px}
+header.top{padding-block:40px 26px;display:grid;gap:14px;border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.lead{font-size:18px;max-width:66ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{font-size:14px;text-decoration:none;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:4px}
+.stat b{font:700 26px var(--f-display);color:var(--ink)}
+.stat span{font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:720px}
+th{text-align:left;font:600 13px var(--f-body);color:var(--muted);background:var(--soft);padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink)}
+tr.grp td{background:var(--soft);font:600 13px var(--f-body);color:var(--muted);padding:7px 14px}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:0 9px;font-weight:600;white-space:nowrap}
+.t-reuse{background:var(--ok-soft);color:var(--ok)}
+.t-adapt{background:var(--warn-soft);color:var(--warn)}
+.t-new{background:var(--bad-soft);color:var(--bad)}
+.t-info{background:var(--info-soft);color:var(--info)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:10px}
+.card ul,.card ol{margin:0;padding-left:20px}
+.card li{margin:3px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.callout{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;padding:14px 18px}
+.callout.info{border-color:var(--info);background:var(--info-soft)}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:st}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start;position:relative}
+.step::before{counter-increment:st;content:counter(st) ".";font:600 13px var(--f-mono);color:var(--accent)}
+.step h3{font-size:16px}
+.step p{font-size:14px;color:var(--muted);line-height:1.6}
+.arch{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.arch .box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start}
+.arch .box.hl{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.arch .box h3{font-size:15px}
+.arch .box ul{margin:0;padding-left:18px;font-size:13.5px}
+.arch .arr{align-self:center;color:var(--muted);font:600 18px var(--f-mono)}
+@media (max-width:760px){ .arch{grid-template-columns:1fr} .arch .arr{transform:rotate(90deg);justify-self:center} }
+/* phases */
+.phase{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.phase .ph{display:grid;gap:4px;align-content:start}
+.phase .ph b{font:700 15px var(--f-mono);color:var(--accent)}
+.phase .ph span{font-size:13px;color:var(--muted)}
+.phase ul{margin:0;padding-left:20px}
+.gate{margin-top:8px;font-size:14px;background:var(--ok-soft);color:var(--ok);border-radius:8px;padding:6px 12px}
+@media (max-width:640px){ .phase{grid-template-columns:1fr} }
+pre{margin:0;background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.6 var(--f-mono);color:var(--ink)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">HA.OS · E-Claim API · Implementation Plan</p>
+  <h1>ส่งข้อมูลเบิก 13Plus ตรงเข้า NHSO Digital Platform</h1>
+  <p class="lead">แผนพัฒนาให้ HA.OS ส่งชุดข้อมูลมาตรฐาน 13F+ ให้ สปสช. ผ่าน API โดยไม่ต้องผ่าน FDH ครอบคลุม Sign-on, ส่งข้อมูล, ยกเลิก และติดตามสถานะจนถึงโอนเงิน</p>
+  <div class="meta">
+    <span>อ้างอิง: API Specification 13Plus V1.3.5.1-draft (08/09/2569)</span>
+    <span>จัดทำ: 17/11/2569</span>
+    <span>สถานะ: ร่าง รอยืนยันขอบเขตกับ สปสช.</span>
+  </div>
+  <nav class="toc">
+    <a href="#scope">ขอบเขต</a><a href="#prereq">ก่อนเริ่ม</a><a href="#arch">โครงสร้าง</a><a href="#api">API</a>
+    <a href="#mapping">Mapping 15 แฟ้ม</a><a href="#db">ฐานข้อมูล</a><a href="#status">สถานะ</a><a href="#ui">หน้าจอ</a>
+    <a href="nhso-13plus-wireframe.html">Wireframe</a><a href="nhso-13plus-activity.html">Activity Diagram</a><a href="#phases">แผนงาน</a><a href="#test">ทดสอบ</a><a href="#risk">ความเสี่ยง</a><a href="#open">คำถามค้าง</a>
+  </nav>
+</header>
+
+<section id="scope">
+  <div class="sec-head"><p class="eyebrow">1. ขอบเขต</p><h2>สรุปงาน</h2></div>
+  <div class="stats">
+    <div class="stat"><b>25–35 วัน</b><span>วันทำงาน dev 1 คน ไม่รวมเวลารอ สปสช.</span></div>
+    <div class="stat"><b>5 API</b><span>sign-on, create, cancel, status-tracks, details</span></div>
+    <div class="stat"><b>15 แฟ้ม</b><span>8 แฟ้มดัดแปลงจาก 16 แฟ้มเดิม · 1 แฟ้มรวมใหม่ · 6 แฟ้มใหม่</span></div>
+    <div class="stat"><b>4 Phase</b><span>Phase 1 ส่งแฟ้มบังคับขึ้น UAT ให้ได้ก่อน แล้วค่อยประเมินส่วนที่เหลือใหม่</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>อยู่ในขอบเขต</h3>
+      <ul>
+        <li>Sign-on พร้อมเข้ารหัส header ด้วย RSA-OAEP และเก็บ token ไว้ใช้ซ้ำ</li>
+        <li>สร้าง JSON 13F+ ทีละ visit (SEQ) จากรอบเบิก (Bill Round) เดิม</li>
+        <li>ส่ง, ยกเลิก, ส่งใหม่ และเก็บผลรายการทุกครั้ง</li>
+        <li>Batch ติดตามสถานะ และอ่าน statement เมื่อมีการจ่ายเงิน</li>
+        <li>หน้าจอดูสถานะ, ดู error พร้อมวิธีแก้, ปุ่มยกเลิก/ส่งใหม่</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>ไม่อยู่ในขอบเขต</h3>
+      <ul>
+        <li>การส่งผ่าน FDH (16 แฟ้ม / Booking claim) ทำงานแบบเดิมต่อไป</li>
+        <li>หน้าจอบันทึกข้อมูลคัดกรองสุขภาพจิต (CMHS) ถ้าต้องทำ จะประเมินแยก (ราว 3–5 วัน)</li>
+        <li>งานไล่เติม master data (STDCODE, PERMITNO, เลขใบประกอบวิชาชีพ) เป็นงานของหน้างาน/ทีม implement ส่วน dev ทำรายงานให้เห็นว่าขาดตรงไหน</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout info read">ระบบจะเลือกช่องทางส่งตามตั้งค่าของแต่ละ รพ. รพ. ที่ส่งผ่าน FDH อยู่แล้ว (เช่น NPH) ไม่ต้องเปลี่ยนอะไร เพราะ FDH เป็นฝ่ายเรียก API ของ สปสช. ต่อให้เอง (เอกสาร v1.3.2 มี header <code>x-fdh-key</code> ไว้สำหรับช่องทางนี้)</div>
+</section>
+
+<section id="prereq">
+  <div class="sec-head"><p class="eyebrow">2. ต้องได้ก่อนเริ่ม</p><h2>สิ่งที่ต้องขอจาก สปสช. และ รพ.</h2></div>
+  <div class="tw"><table>
+    <thead><tr><th>รายการ</th><th>ขอจาก</th><th>ใช้ทำอะไร</th><th>ถ้าไม่ได้</th></tr></thead>
+    <tbody>
+      <tr><td><b>Vendor source-id และ source-id-key</b> ของ HA.OS</td><td>สปสช.</td><td>ใส่ใน header <code>x-source-id</code> / <code>x-sourceid-key</code> ตอน sign-on</td><td>sign-on ไม่ผ่าน ได้ 401 ทำงานต่อไม่ได้เลย</td></tr>
+      <tr><td><b>Public key ของ Production</b></td><td>สปสช.</td><td>เข้ารหัส header ในเอกสารมีแค่ key ของ UAT</td><td>ขึ้น Production ไม่ได้</td></tr>
+      <tr><td><b>สิทธิ์เข้า UAT</b> + hcode ทดสอบ</td><td>สปสช.</td><td>ทดสอบตั้งแต่ Phase 1</td><td>Phase 1 ไม่มีจุดตรวจรับ</td></tr>
+      <tr><td><b>client_secret</b> (New AuthenCode / Token Mobile) ของ รพ.</td><td>รพ. (เจ้าหน้าที่เบิก)</td><td>body ของ sign-on โดยใช้ <code>client_id</code> = hcode</td><td>sign-on ไม่ผ่าน</td></tr>
+      <tr><td><b>ยืนยันนโยบาย</b> ว่า รพ. ไหนต้องส่งตรง และเริ่มบังคับเมื่อไร</td><td>สปสช. / ผู้บริหาร</td><td>กำหนดลำดับ รพ. และวันขึ้นระบบ</td><td>เสี่ยงทำของที่ยังไม่มีใครใช้</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="arch">
+  <div class="sec-head"><p class="eyebrow">3. โครงสร้าง</p><h2>ส่วนประกอบและเส้นทางข้อมูล</h2></div>
+  <div class="arch">
+    <div class="box">
+      <h3>WebClient</h3>
+      <ul>
+        <li>หน้ารอบเบิก <code>finance/bill-rounds</code> เพิ่มปุ่ม "ส่ง 13Plus"</li>
+        <li>หน้าใหม่ "สถานะ 13Plus"</li>
+      </ul>
+    </div>
+    <div class="arr">→</div>
+    <div class="box hl">
+      <h3>WebAPI + Business (ใหม่)</h3>
+      <ul>
+        <li><code>NhsoDpController</code></li>
+        <li><code>NhsoDpAuthClient</code>: sign-on, เข้ารหัส RSA, เก็บ token</li>
+        <li><code>StdDataBuilder</code>: SQL → JSON 13F+ ทีละ SEQ</li>
+        <li><code>NhsoDpClaimService</code>: ส่ง, ยกเลิก, บันทึกผล</li>
+        <li><code>NhsoDpTrackService</code>: ติดตามสถานะ</li>
+      </ul>
+    </div>
+    <div class="arr">→</div>
+    <div class="box">
+      <h3>NHSO Digital Platform</h3>
+      <ul>
+        <li>UAT: <code>uat-api-dplatform.uat.krungthai.com</code></li>
+        <li>PROD: <code>api-nhsodp.nhso.go.th</code></li>
+        <li>path: <code>/stddataset/api/v2/…</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Batch (โปรเจกต์ Batch เดิม)</h3>
+    <ul>
+      <li><code>NhsoDpTrackJob</code> ดึงรายการที่สถานะยังไม่จบ ส่งเข้า <code>status-tracks</code> ทีละไม่เกิน 100 uid แล้วอัปเดตตาราง ตั้ง cron เริ่มต้นทุก 3 ชม. แบบเดียวกับ <code>MophCheckTransFdhJob</code></li>
+      <li>ถ้าสถานะเป็น 5 ออกรายงานการจ่ายเงิน หรือ 6 โอนเงินสำเร็จ ให้เรียก <code>status-tracks/details</code> เพื่อเก็บยอดจ่ายรายรายการ</li>
+      <li>ถ้าต้องการส่งอัตโนมัติ ใช้ <code>NhsoDpSendJob</code> (ปิดไว้เป็นค่าเริ่มต้น) โดยใช้รอบเบิกที่ปิดแล้วแบบเดียวกับ <code>SendBookingClaimJob</code></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>ข้อตัดสินใจหลัก</h3>
+    <ul>
+      <li><b>สร้าง JSON ใน Business โดยตรง</b> ไม่เรียก exe ภายนอกแบบตัว export 16 แฟ้ม (<code>ExportService.ProcessEClaimNew</code> ซึ่ง start process แล้วอ่านไฟล์ txt) เพราะต้องได้ผลทีละ SEQ กลับมาบันทึก และต้องคุม type ของ JSON ได้ ส่วน SQL ใช้ Dapper ซึ่ง Business มีอยู่แล้ว</li>
+      <li><b>คัดลอก SQL จาก <code>EClaimExporter/SqlStatements</code></b> (<code>_FetchTempData.sql</code>, PAT, OPD, ODX/IDX, OOP/IOP, CHA, AER, IPD, LVD, ADP, DRU) มาเป็นชุดใหม่ <code>SqlStatements/NhsoDp/</code> แล้วแก้ชื่อคอลัมน์ให้ตรง 13F+ ไม่แก้ชุดเดิม เพื่อไม่ให้การส่ง FDH พังตาม</li>
+      <li><b>DTO ใช้ type ตามสเปกเป๊ะ ๆ</b> เช่น <code>DBP</code>/<code>SBP</code>/<code>PR</code>/<code>RR</code> เป็น int, <code>BTEMP</code>/<code>WEIGHT</code> เป็น decimal, วันที่เป็น <code>yyyy-MM-ddTHH:mm:ss</code> ส่วนชื่อ field ที่มีจุด เช่น <code>ADDRESS.CITY</code> และ <code>SMI-V_RESULT</code> ใช้ <code>[JsonPropertyName]</code> กำกับ เพราะ สปสช. ตรวจ type ถ้าส่ง string ไปแทน int จะได้ 400 ทั้ง request</li>
+      <li><b>ทุกการเรียก API ต้องเก็บ log</b> ได้แก่ request-id, endpoint, http status, body ย่อ และ e2eId ไว้ใช้คุยกับ สปสช. ตอนมีปัญหา</li>
+    </ul>
+  </div>
+</section>
+
+<section id="api">
+  <div class="sec-head"><p class="eyebrow">4. API</p><h2>5 endpoint ที่ต้องเรียก</h2></div>
+  <div class="tw"><table>
+    <thead><tr><th>Endpoint</th><th>Header</th><th>Body / ผลลัพธ์</th><th>หมายเหตุการ implement</th></tr></thead>
+    <tbody>
+      <tr><td><b>POST sign-on</b></td><td><code>request-id</code>, <code>x-source-id</code>*, <code>x-sourceid-key</code>*</td><td><code>{client_id, client_secret}</code> → <code>token</code> (JWT)</td><td>* เข้ารหัส RSA-OAEP SHA-256 / MGF1-SHA256 แล้วแปลงเป็น Base64 · เก็บ token ไว้จนถึงเวลา <code>exp</code> ใน JWT ลบ 5 นาที · ไม่ต้องส่ง <code>x-fdh-key</code></td></tr>
+      <tr><td><b>POST create-std-data</b></td><td><code>Authorization: Bearer</code>, <code>Request-id</code></td><td><code>{stdDatas:[…]}</code> → array ของ <code>{id, uid, seq, hcode, status: SAVED|INVALID, errors[]}</code></td><td>1 element = 1 visit · เก็บ <code>uid</code> คู่กับ BillId ทุกครั้ง · จำนวนต่อ request ยังไม่รู้ ตั้งค่าเริ่มต้นไว้ 50</td></tr>
+      <tr><td><b>PUT create-std-data/cancel</b></td><td>เหมือนข้างบน</td><td><code>{uid, paymentStatus:"CANCEL"}</code> → <code>status Y/N</code>, <code>errors E01–E07</code>, <code>e2eId</code></td><td>เปิดปุ่มยกเลิกเฉพาะ recordStatus ที่ยกเลิกได้ (1, 3, 6, 8)</td></tr>
+      <tr><td><b>POST status-tracks</b></td><td>เหมือนข้างบน</td><td><code>{trackDatas:[{uid}]}</code> → recordStatus, statusCode, paymentStatus, claimResult, repNo, period, result[] (code/message/solution/allowClaim)</td><td>ส่งหลาย uid ใน request เดียวได้</td></tr>
+      <tr><td><b>POST status-tracks/details</b></td><td>เหมือนข้างบน</td><td>claimType (N/R/A), refE2eId, claimItems[] (stdCode, qty, paidQty, paidPerUnit, totalPoint), claimSummary</td><td>เรียกเฉพาะรายการที่ถึงขั้นจ่ายเงินแล้ว เพื่อทำรายงานกระทบยอด</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>request-id</h3>
+      <p>รูปแบบคือ hcode (5 หลัก) ต่อด้วย <code>yyyyMMddHHmmssSSS</code> ถ้าซ้ำจะได้ <code>SV001 Duplicate Request Message</code> ดังนั้นต้องสร้างผ่านตัว generator ตัวเดียวที่ lock ไว้ และถ้าเวลาเท่ากับครั้งก่อนให้เลื่อนไป 1 ms ส่วนการ retry ต้องสร้าง request-id ใหม่ทุกครั้ง</p>
+    </div>
+    <div class="card">
+      <h3>เข้ารหัส header (.NET 7)</h3>
+<pre>using var rsa = RSA.Create();
+rsa.ImportFromPem(publicKeyPem);
+var enc = rsa.Encrypt(Encoding.UTF8.GetBytes(raw),
+                      RSAEncryptionPadding.OaepSHA256);
+return Convert.ToBase64String(enc);</pre>
+      <p class="muted">ใน .NET ตัว <code>OaepSHA256</code> ใช้ MGF1-SHA256 อยู่แล้ว ตรงกับที่สเปกกำหนด ผลเข้ารหัสจะไม่เหมือนกันทุกครั้งซึ่งเป็นเรื่องปกติ ถ้า key ผิดจะได้ <code>0401 Decrypt failed</code></p>
+    </div>
+  </div>
+</section>
+
+<section id="mapping">
+  <div class="sec-head"><p class="eyebrow">5. Mapping</p><h2>15 แฟ้ม 13F+ เทียบกับข้อมูลใน HA.OS</h2>
+  <p class="muted read">คอลัมน์ "บังคับ" ใช้ตามตาราง Structure 13F+ ในภาคผนวก 4 ของสเปก (Y/N = บังคับตามประเภทผู้ป่วย OPD/IPD) ส่วนตาราง HA.OS ที่ระบุไว้ ผมดูจาก entity ที่มีอยู่ ยังไม่ได้เช็กว่าหน้างานบันทึกข้อมูลครบแค่ไหน</p></div>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>แฟ้ม</th><th>บังคับ</th><th>Array</th><th>แหล่งข้อมูล</th><th>งาน</th><th>วัน</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="7">ดัดแปลงจาก SQL 16 แฟ้มเดิม</td></tr>
+      <tr><td>1</td><td><b>Patient</b></td><td>Y</td><td>N</td><td>PAT.sql · เพิ่ม <code>TYPE</code>, <code>PPN</code>, <code>PWD</code> และแยกที่อยู่เป็น ADDRESS.*</td><td><span class="tag t-adapt">ดัดแปลง</span></td><td rowspan="8">5–7</td></tr>
+      <tr><td>4</td><td><b>OPD</b></td><td>Y/N</td><td>N</td><td>OPD.sql + สัญญาณชีพ (BTEMP, SBP/DBP, PR, RR, WEIGHT, HEIGHT, WAISTLINE, CHIEFCOMP)</td><td><span class="tag t-adapt">ดัดแปลง</span></td></tr>
+      <tr><td>5</td><td><b>Diagnosis</b></td><td>Y</td><td>Y</td><td>ODX.sql + IDX.sql รวมแฟ้มเดียว · เพิ่ม <code>PROFESSION_ID</code></td><td><span class="tag t-adapt">ดัดแปลง</span></td></tr>
+      <tr><td>6</td><td><b>Procedure</b></td><td>N</td><td>Y</td><td>OOP.sql + IOP.sql รวมแฟ้มเดียว</td><td><span class="tag t-adapt">ดัดแปลง</span></td></tr>
+      <tr><td>8</td><td><b>CHA</b></td><td>Y</td><td>Y</td><td>CHA.sql · เพิ่ม <code>INVOICE_NO</code>, <code>TOTAL</code></td><td><span class="tag t-reuse">ใช้ต่อได้</span></td></tr>
+      <tr><td>9</td><td><b>AER</b></td><td>Y</td><td>N</td><td>AER.sql · เพิ่ม <code>DATEIN</code>/<code>DATEOUT</code>, <code>PA_CODE</code></td><td><span class="tag t-adapt">ดัดแปลง</span></td></tr>
+      <tr><td>14</td><td><b>IPD</b></td><td>Y/N</td><td>N</td><td>IPD.sql</td><td><span class="tag t-reuse">ใช้ต่อได้</span></td></tr>
+      <tr><td>15</td><td><b>LVD</b></td><td>Y/N</td><td>Y</td><td>LVD.sql</td><td><span class="tag t-reuse">ใช้ต่อได้</span></td></tr>
+      <tr class="grp"><td colspan="7">แฟ้มรวมใหม่</td></tr>
+      <tr><td>7</td><td><b>CHAD</b> รายละเอียดค่าใช้จ่าย</td><td>Y</td><td>Y</td><td>ADP.sql + DRU.sql · ฟิลด์ใหม่ <code>STDCODE</code>, <code>CODESYS</code>, <code>BILLGRCS</code>, <code>REIMBPRICE</code>, <code>PERMITNO</code>, <code>SIGCODE/SIGTEXT</code>, <code>LAB_RESULT</code> · ต้องทำรายงาน "รายการที่ยังไม่มีรหัสมาตรฐาน"</td><td><span class="tag t-new">ใหม่</span></td><td>2–3</td></tr>
+      <tr class="grp"><td colspan="7">แฟ้มใหม่ ไม่มีใน 16 แฟ้ม</td></tr>
+      <tr><td>2</td><td><b>Provider</b></td><td>Y</td><td>N</td><td><code>TBM_HOSP_PARAMETERS</code> + Hmain จากบิล</td><td><span class="tag t-new">ใหม่</span></td><td rowspan="6">4–6</td></tr>
+      <tr><td>3</td><td><b>Practitioner</b></td><td>N</td><td>Y</td><td><code>TB_USERS</code> + <code>TBM_COUNCILS</code> + <code>TBM_PROVIDER_TYPES</code> (CID, เลขใบประกอบวิชาชีพ)</td><td><span class="tag t-new">ใหม่</span></td></tr>
+      <tr><td>10</td><td><b>Prenatal</b></td><td>N</td><td>N</td><td><code>TB_PATIENT_PRENATAL</code>, <code>TB_PATIENT_ANC</code> (มี GA_WEEK/GA_DAY, HusbandPatientId)</td><td><span class="tag t-new">ใหม่</span></td></tr>
+      <tr><td>11</td><td><b>Newborn</b></td><td>N</td><td>Y</td><td><code>TB_NEWBORNS</code>, <code>TB_ADMIT_LABORS</code></td><td><span class="tag t-new">ใหม่</span></td></tr>
+      <tr><td>13</td><td><b>Disability</b></td><td>N</td><td>N</td><td><code>TB_PATIENT_DISABILITY</code>, <code>TBM_DISABLED_TYPES</code> · ต้อง map เป็น DEFECT_TYPEID/TARGET_ID</td><td><span class="tag t-new">ใหม่</span></td></tr>
+      <tr><td>12</td><td><b>CMHS</b> คัดกรองสุขภาพจิต</td><td>N</td><td>N</td><td><b>ไม่เจอตารางที่เก็บข้อมูลนี้</b> Phase นี้ส่งเป็น null ไปก่อน</td><td><span class="tag t-info">รอยืนยัน</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout read">SEQ ต้องไม่ซ้ำในระบบ สปสช. ถ้าซ้ำจะได้ error "Seq ซ้ำ กำลังประมวลผล" ต้องตกลงให้ชัดว่าใช้ค่าไหน (ServiceId / AN / เลขเดียวกับที่ส่ง FDH) และถ้าส่งใหม่หลังยกเลิก จะใช้ SEQ เดิมได้หรือไม่ (อยู่ในคำถามค้างข้อ 2)</div>
+</section>
+
+<section id="db">
+  <div class="sec-head"><p class="eyebrow">6. ฐานข้อมูล</p><h2>ตารางใหม่ (EF Core migration)</h2></div>
+  <div class="tw"><table>
+    <thead><tr><th>ตาราง</th><th>คอลัมน์หลัก</th><th>ใช้ทำอะไร</th></tr></thead>
+    <tbody>
+      <tr><td><b>TB_NHSODP_SUBMISSIONS</b></td><td>Id, BillId, RoundId, Seq, Hn, An, Uid, NhsoId, RequestId, SubmitStatus (SAVED/INVALID), RecordStatus, StatusCode, StatusDesc, PaymentStatus, ClaimResult, RepNo, Period, DocNo, BtchNo, RunDt, E2eId, IsCurrent, SentDate, LastTrackedDate, CancelledDate, CancelledBy</td><td>ผลการส่ง 1 แถวต่อ 1 ครั้งที่ส่ง ถ้าส่งใหม่จะเพิ่มแถวใหม่แล้วตั้ง IsCurrent ของแถวเก่าเป็น 0 เพื่อเก็บประวัติไว้ครบ</td></tr>
+      <tr><td><b>TB_NHSODP_SUBMISSION_RESULTS</b></td><td>Id, SubmissionId, Code, Message, Solution, AllowClaim, Source (CREATE/TRACK/DETAIL)</td><td>error และคำแนะนำวิธีแก้ ไว้แสดงให้เจ้าหน้าที่เบิก</td></tr>
+      <tr><td><b>TB_NHSODP_CLAIM_ITEMS</b></td><td>Id, SubmissionId, BillGrcs, StdCode, LocalCode, CodeSys, InvoiceNo, Qty, UnitPrice, ChargeAmount, PaidQty, PaidPerUnit, TotalPoint, PaidType</td><td>ยอดจ่ายรายรายการจาก details สำหรับกระทบยอด (Phase 3)</td></tr>
+      <tr><td><b>TB_NHSODP_API_LOGS</b></td><td>Id, RequestId, Endpoint, HttpStatus, ErrorCode, RequestBody (ตัดส่วนเลขบัตร/ชื่อออก), ResponseBody, E2eId, DurationMs, CreatedDate</td><td>ไว้ตรวจสอบย้อนหลังและคุยกับ สปสช.</td></tr>
+      <tr><td><b>TBM_HOSP_PARAMETERS</b> (เพิ่มคอลัมน์)</td><td>ClaimChannel (FDH / NHSODP / BOTH)</td><td>เลือกช่องทางส่งของแต่ละ รพ.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted read">ค่า secret (source-id, source-id-key, client_secret) เก็บใน appsettings / environment ของแต่ละ site (กำหนดผ่าน Jenkinsfile ราย รพ.) ห้ามเก็บลงฐานข้อมูลหรือ commit เข้า repo ตามกติกาของโปรเจกต์</p>
+<pre>"NhsoDp": {
+  "BaseUrl": "https://uat-api-dplatform.uat.krungthai.com/stddataset/api/v2",
+  "PublicKeyPem": "-----BEGIN PUBLIC KEY-----…",
+  "SourceId": "&lt;env&gt;", "SourceIdKey": "&lt;env&gt;", "ClientSecret": "&lt;env&gt;",
+  "BatchSize": 50, "TrackBatchSize": 100, "TimeoutSeconds": 120
+}</pre>
+</section>
+
+<section id="status">
+  <div class="sec-head"><p class="eyebrow">7. สถานะ</p><h2>recordStatus และสิ่งที่ระบบทำ</h2></div>
+  <div class="tw"><table>
+    <thead><tr><th>ค่า</th><th>ความหมาย (ตามสเปก)</th><th>ยกเลิกได้</th><th>ระบบทำอะไร</th></tr></thead>
+    <tbody>
+      <tr><td><b>0</b></td><td>ข้อมูลยกเลิก</td><td>–</td><td>สถานะสุดท้าย เปิดให้ส่งใหม่ได้</td></tr>
+      <tr><td><b>1</b></td><td>ข้อมูลใหม่</td><td>ได้</td><td>ติดตามต่อ</td></tr>
+      <tr><td><b>2</b></td><td>อยู่ระหว่างประมวลผล</td><td>ไม่ได้</td><td>ติดตามต่อ</td></tr>
+      <tr><td><b>3</b></td><td>ไม่ผ่านการตรวจสอบ</td><td>ได้</td><td>แสดง result[] พร้อม solution ให้เจ้าหน้าที่แก้ แล้วยกเลิกและส่งใหม่</td></tr>
+      <tr><td><b>4</b></td><td>ผ่านการตรวจสอบ</td><td>ไม่ได้</td><td>ติดตามต่อ</td></tr>
+      <tr><td><b>5</b></td><td>ออกรายงานการจ่ายเงิน</td><td>ไม่ได้</td><td>เรียก details เก็บยอดจ่าย</td></tr>
+      <tr><td><b>6</b></td><td>โอนเงินสำเร็จ</td><td>ได้</td><td>เรียก details แล้วหยุดติดตาม</td></tr>
+      <tr><td><b>7</b></td><td>อุทธรณ์</td><td>ไม่ได้</td><td>ติดตามต่อ (claimType = A)</td></tr>
+      <tr><td><b>8</b></td><td>ส่งเบิกแล้ว</td><td>ได้</td><td>ติดตามต่อ</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted read">นอกจากนี้ยังมี statusCode แบบละเอียดอีกชุด (เช่น 1100, 1101, 5005) ซึ่งอยู่ในภาคผนวก 1 Status Code ต้องนำเข้าเป็น master table เพื่อใช้แสดงคำอธิบายภาษาไทยในหน้าจอ</p>
+</section>
+
+<section id="ui">
+  <div class="sec-head"><p class="eyebrow">8. หน้าจอ</p><h2>เส้นทางใช้งานของเจ้าหน้าที่เบิก</h2></div>
+  <p class="read">ปรับหน้าจอเดิม 2 หน้า (ตรวจสอบรอบส่งเบิก, กำหนด Parameter) และเพิ่มหน้าใหม่ 1 หน้ากับ popup ใหม่ 3 ตัว ดูรายละเอียดได้ที่ <a href="nhso-13plus-wireframe.html">Wireframe</a> (ธีม ehr-13) และลำดับการทำงานได้ที่ <a href="nhso-13plus-activity.html">Activity Diagram</a></p>
+  <div class="flow">
+    <div class="step"><h3>ปิดรอบเบิก</h3><p>ใช้หน้ารอบเบิกเดิม (finance/bill-rounds) เหมือนตอนส่ง FDH</p></div>
+    <div class="step"><h3>ตรวจก่อนส่ง</h3><p>ปุ่ม "ตรวจ 13Plus" สร้าง JSON แล้วรายงานรายการที่ขาดฟิลด์บังคับ / ไม่มี STDCODE โดยยังไม่ส่งออกไป</p></div>
+    <div class="step"><h3>ส่ง 13Plus</h3><p>ส่งทั้งรอบ ระบบแบ่งเป็นชุดละ 50 visit และแสดงจำนวน SAVED / INVALID</p></div>
+    <div class="step"><h3>ดูสถานะ</h3><p>หน้าใหม่ กรองตามรอบ / สถานะ / HN แสดง error พร้อม solution</p></div>
+    <div class="step"><h3>แก้แล้วส่งใหม่</h3><p>ยกเลิก (เมื่อสถานะยกเลิกได้) แล้วส่งใหม่ทีละรายการหรือหลายรายการ</p></div>
+    <div class="step"><h3>กระทบยอด</h3><p>ดูยอดเบิกเทียบยอดที่ สปสช. จ่าย จาก details (Phase 3)</p></div>
+  </div>
+</section>
+
+<section id="phases">
+  <div class="sec-head"><p class="eyebrow">9. แผนงาน</p><h2>4 Phase พร้อมจุดตรวจรับ</h2></div>
+  <div class="phase">
+    <div class="ph"><b>Phase 0</b><span>ไม่นับวัน dev</span></div>
+    <div>
+      <ul>
+        <li>ขอ key / สิทธิ์ UAT / ยืนยันนโยบายตามข้อ 2</li>
+        <li>ตอบคำถามค้างข้อ 1–4 ในหัวข้อ 12</li>
+      </ul>
+      <div class="gate">ตรวจรับ: ได้ source-id/key ของ UAT และมี hcode ทดสอบ</div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="ph"><b>Phase 1</b><span>8–10 วัน</span></div>
+    <div>
+      <ul>
+        <li>Config, <code>NhsoDpAuthClient</code> (RSA, request-id, เก็บ token) และ unit test (2–3 วัน)</li>
+        <li>DTO ครบทั้ง 15 แฟ้มตาม type ในสเปก</li>
+        <li>Builder เฉพาะแฟ้มบังคับ: Patient, Provider, OPD, Diagnosis, CHAD, CHA, AER (+ IPD สำหรับผู้ป่วยใน)</li>
+        <li>ตาราง SUBMISSIONS / RESULTS / API_LOGS พร้อม endpoint ส่งรายรอบ (ยังไม่ทำหน้าจอ เรียกผ่าน Swagger)</li>
+        <li>ส่งข้อมูลจริงจากฐาน Demo ขึ้น UAT 1 รอบ แล้วรวบรวม error ที่ได้</li>
+      </ul>
+      <div class="gate">ตรวจรับ: sign-on ผ่าน · OPD อย่างน้อย 1 visit ได้ SAVED และ status-tracks ตอบกลับ · มีรายงานสรุป error จากข้อมูลจริงไว้ใช้ประเมิน Phase 2 ใหม่</div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="ph"><b>Phase 2</b><span>6–9 วัน</span></div>
+    <div>
+      <ul>
+        <li>แฟ้มที่เหลือ: Procedure, LVD, Practitioner, Prenatal, Newborn, Disability (CMHS ส่ง null)</li>
+        <li>ปุ่ม "ตรวจ 13Plus" และรายงานข้อมูลที่ขาด (รายการที่ไม่มี STDCODE / PERMITNO / PROFESSION_ID)</li>
+        <li>เคสพิเศษ: IPD, ODS (ClaimType S), AE/UCAE, refer</li>
+      </ul>
+      <div class="gate">ตรวจรับ: รอบทดสอบ OPD + IPD บน UAT ได้ INVALID ไม่เกิน 5% และ error ที่เหลือเป็นปัญหาข้อมูล ไม่ใช่ปัญหาโค้ด</div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="ph"><b>Phase 3</b><span>6–8 วัน</span></div>
+    <div>
+      <ul>
+        <li>Cancel และส่งใหม่ (สร้างแถวใหม่ + IsCurrent)</li>
+        <li><code>NhsoDpTrackJob</code> + details + TB_NHSODP_CLAIM_ITEMS + master Status Code</li>
+        <li>WebClient: ปุ่มในหน้ารอบเบิก และหน้าสถานะ 13Plus</li>
+        <li>ตั้งค่า ClaimChannel ราย รพ.</li>
+      </ul>
+      <div class="gate">ตรวจรับ: เจ้าหน้าที่เบิกทำครบทั้งรอบบน UAT ได้เองผ่านหน้าจอ ตั้งแต่ส่ง ดู error ยกเลิก จนส่งใหม่</div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="ph"><b>Phase 4</b><span>5–8 วัน</span></div>
+    <div>
+      <ul>
+        <li>แก้ตาม error code จาก UAT (เอกสารมีรายการ error code ยาว 87 หน้า)</li>
+        <li>ทดสอบ load: ส่งรอบใหญ่ แล้วดูเวลาและ HTTP 429 / Retry-After</li>
+        <li>Pilot บน Production กับ 1 รพ. คู่ขนานกับ FDH (ถ้านโยบายอนุญาต) 1 รอบเบิก</li>
+      </ul>
+      <div class="gate">ตรวจรับ: รอบเบิกจริงบน Production ได้สถานะถึง 4 ผ่านการตรวจสอบ</div>
+    </div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Phase</th><th>วันทำงาน</th><th>สะสม</th></tr></thead>
+    <tbody>
+      <tr><td>Phase 1 Sign-on + แฟ้มบังคับ + UAT</td><td>8–10</td><td>8–10</td></tr>
+      <tr><td>Phase 2 แฟ้มที่เหลือ + ตรวจก่อนส่ง</td><td>6–9</td><td>14–19</td></tr>
+      <tr><td>Phase 3 ยกเลิก / ติดตาม / หน้าจอ</td><td>6–8</td><td>20–27</td></tr>
+      <tr><td>Phase 4 UAT + Pilot</td><td>5–8</td><td><b>25–35</b></td></tr>
+      <tr><td class="muted">ถ้าต้องทำหน้าจอบันทึก CMHS</td><td class="muted">+3–5</td><td class="muted">28–40</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="test">
+  <div class="sec-head"><p class="eyebrow">10. ทดสอบ</p><h2>แผนทดสอบ</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Unit test (Business.Tests)</h3>
+      <ul>
+        <li>RSA: สร้างคู่ key สำหรับ test เข้ารหัสด้วย public แล้วถอดด้วย private ต้องได้ค่าเดิม และตรวจว่าใช้ OAEP-SHA256</li>
+        <li>request-id: ยาว 22 ตัว และถ้าเรียกพร้อมกัน 1,000 ครั้งต้องไม่ซ้ำกัน</li>
+        <li>Token: ใช้ token ที่เก็บไว้ซ้ำได้ และ sign-on ใหม่เมื่อใกล้หมดอายุหรือได้ 401</li>
+        <li>Serialize: ตรวจชื่อ field ที่มีจุด/ขีด, int/decimal ไม่กลายเป็น string, รูปแบบวันที่ และ newborn ต้องเป็น array</li>
+        <li>Builder: fixture ราย visit (OPD, IPD, ODS, AE) เทียบกับ JSON ที่คาดไว้</li>
+        <li>สถานะ: รายการที่ยกเลิกได้/ไม่ได้ตามตารางในหัวข้อ 7</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Integration (UAT)</h3>
+      <ul>
+        <li>sign-on: กรณี key ถูก, key ผิด (ได้ 0401), client_secret ผิด (ได้ 0403)</li>
+        <li>create: SAVED, INVALID (type ผิด), SEQ ซ้ำ</li>
+        <li>cancel: สถานะยกเลิกได้, ยกเลิกไม่ได้ (E0x), uid ไม่มีในระบบ</li>
+        <li>status-tracks หลาย uid และ details ของรายการที่จ่ายแล้ว</li>
+        <li>network: timeout, 429, 5xx ต้อง retry ด้วย request-id ใหม่ และไม่บันทึกซ้ำ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="risk">
+  <div class="sec-head"><p class="eyebrow">11. ความเสี่ยง</p><h2>สิ่งที่อาจทำให้งานยาวกว่าแผน</h2></div>
+  <div class="tw"><table>
+    <thead><tr><th>ความเสี่ยง</th><th>ผลกระทบ</th><th>วิธีรับมือ</th></tr></thead>
+    <tbody>
+      <tr><td><b>รอ key / สิทธิ์จาก สปสช.</b></td><td>Phase 1 ไม่มีจุดตรวจรับ</td><td>ขอตั้งแต่ Phase 0 ระหว่างรอทำ DTO/Builder และ unit test ไปก่อน</td></tr>
+      <tr><td><b>ข้อมูลไม่ครบ</b> (STDCODE, PERMITNO, PROFESSION_ID)</td><td>INVALID จำนวนมาก ต้องใช้เวลาไล่เติม master มากกว่าเขียนโค้ด</td><td>ทำรายงานตรวจก่อนส่งให้ทีม implement เริ่มเติมข้อมูลตั้งแต่ Phase 2</td></tr>
+      <tr><td><b>สเปกยังเป็น draft</b></td><td>ช่วง 6/2569–9/2569 เปลี่ยนเรื่อง header ไปแล้ว 5 ครั้ง</td><td>แยก auth กับ DTO ออกเป็นส่วน ๆ ให้แก้ทีละจุดได้ และเช็กเวอร์ชันสเปกก่อนเริ่มแต่ละ Phase</td></tr>
+      <tr><td><b>ส่งคู่ขนานกับ FDH</b></td><td>อาจเบิกซ้ำ ถ้า FDH ส่งต่อให้ สปสช. ด้วย</td><td>ใช้ ClaimChannel บังคับให้แต่ละ รพ. ส่งได้ช่องทางเดียว ยกเว้นตอน pilot ที่ตกลงกับ สปสช. ไว้แล้ว</td></tr>
+      <tr><td><b>ข้อมูลส่วนบุคคล</b></td><td>log มีเลขบัตรประชาชน ชื่อ และผลวินิจฉัย</td><td>ตัดข้อมูลเหล่านี้ออกจาก log, จำกัดสิทธิ์คนที่เข้าดูตาราง log และกำหนดอายุ log</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="open">
+  <div class="sec-head"><p class="eyebrow">12. คำถามค้าง</p><h2>ต้องได้คำตอบก่อนหรือระหว่าง Phase 1</h2></div>
+  <div class="card read">
+    <ol>
+      <li>รพ. ไหนต้องส่งตรงเข้า NHSO DP เริ่มเมื่อไร และระหว่างนี้ยังต้องส่ง FDH ด้วยหรือไม่ (ถาม สปสช. / ผู้บริหาร)</li>
+      <li>SEQ ควรใช้ค่าไหน และหลังยกเลิกแล้วส่งใหม่ ใช้ SEQ เดิมได้หรือไม่ (ถาม สปสช.)</li>
+      <li>stdDatas ส่งได้สูงสุดกี่รายการต่อ request และ rate limit เท่าไร (ถาม สปสช.)</li>
+      <li>ส่งตามรอบเบิก (Bill Round) แบบเดิม หรือต้องส่งราย visit ทันทีที่ปิด visit (ถาม สปสช. / งานเบิก)</li>
+      <li>CMHS ต้องส่งในกรณีไหน ถ้าจำเป็นต้องทำหน้าจอบันทึกเพิ่ม (ถาม สปสช. / งานจิตเวช)</li>
+      <li>รายละเอียดใน <code>ระเบียบอัตราค่าบริการ.xlsx</code> กระทบ REIMBPRICE / STDCODE ใน CHAD หรือไม่ (ทีมต้องอ่านเพิ่ม)</li>
+    </ol>
+  </div>
+</section>
+
+<footer>เอกสารนี้จัดทำจาก API Specification 13Plus for NHSO Digital Platform V1.3.5.1-draft และโค้ด HA.OS branch develop ณ วันที่ 17/11/2569 ตัวเลขวันทำงานเป็นการประเมินก่อนเริ่มงานจริง จะประเมินใหม่หลังจบ Phase 1</footer>
+
+</div>
+</body>
+</html>

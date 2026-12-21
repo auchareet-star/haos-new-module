@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe ส่งเบิก 13Plus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f2f3f8; --paper:#fff; --ink:#111; --fg:#4d4d4d; --muted:#8a8f98; --line:#e3e3e3; --soft:#f6f7f9;
+  --green:#419700;
+  --new:#7c3aed; --new-soft:#f1eafe; --mod:#c2410c; --mod-soft:#fdeee4; --reuse:#2c6600; --reuse-soft:#eaf8e1;
+  --f:"Sarabun","Noto Sans Thai",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--f)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{margin:0;color:var(--ink);line-height:1.3}
+.muted{color:var(--muted)}
+
+/* page shell */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;min-height:100vh}
+@media (max-width:1500px){.app{grid-template-columns:240px minmax(0,1fr)}.chg{grid-column:2}}
+@media (max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.chg{grid-column:1}.nav{position:static!important;height:auto!important}}
+.nav{background:var(--paper);border-right:1px solid var(--line);padding:16px 12px 24px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center}
+.blogo{width:40px;height:40px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-size:9px;font-weight:700;flex-shrink:0}
+.brand b{font-size:16px;color:var(--ink);display:block;line-height:1.2}
+.brand span{font-size:12px;color:var(--muted)}
+.ngrp{display:grid;gap:2px}
+.ngrp h4{font-size:12.5px;font-weight:700;padding:6px 8px 2px;color:var(--muted)}
+.nb{background:none;border:0;text-align:left;padding:6px 8px;border-radius:4px;font-size:14px;color:var(--fg);display:flex;gap:8px;align-items:baseline}
+.nb:hover{background:var(--soft)}
+.nb.on{background:var(--green);color:#fff;font-weight:600}
+.nb .k{font-size:12px;color:var(--muted);min-width:24px;font-weight:700}
+.nb.on .k{color:#e6f5da}
+.nav .sep{height:1px;background:var(--line)}
+.nav a{color:var(--green);font-size:13.5px}
+
+.main{display:grid;gap:14px;align-content:start;padding:16px 16px 40px;min-width:0}
+.guide{background:var(--paper);border-radius:6px;border-left:6px solid var(--green);padding:12px 16px;display:grid;gap:6px}
+.guide b.t{font-size:17px;color:var(--ink)}
+.guide p{margin:0;font-size:15px;color:var(--ink)}
+.stage{min-width:0;display:grid;gap:6px;container-type:inline-size}
+
+.chg{background:var(--paper);border-left:1px solid var(--line);padding:16px 16px 30px;display:grid;gap:12px;align-content:start}
+@media (max-width:1500px){.chg{margin:0 16px 30px;border-radius:6px;border:1px solid var(--line)}}
+.chg h3{font-size:16px}
+.chg .sub{font-size:12.5px;color:var(--muted);margin-top:-6px}
+.ci{overflow-wrap:anywhere;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;font-size:13.5px;line-height:1.55;align-items:start}
+.pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pill.new{background:var(--new-soft);color:var(--new)}.pill.mod{background:var(--mod-soft);color:var(--mod)}.pill.reuse{background:var(--reuse-soft);color:var(--reuse)}
+.legend{display:flex;gap:6px;flex-wrap:wrap}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--green);color:#fff;padding:10px 16px;border-radius:4px;z-index:60;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+
+/* ===== HA.OS app frame: values from WebClient assets/sass/custom (theme ehr-13 black) ===== */
+.hx{--main:#000;--soft:#dedede;--bdin:#000;--hline:#ebedf2;background:#f3f3f3;color:#595d6e;font:16px/1.5 "Sarabun",sans-serif;border:1px solid #d9d9d9;border-radius:6px;overflow:hidden;position:relative;min-height:720px}
+.hx *{box-sizing:border-box}
+.hx-top{height:56px;background:#fff;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--hline)}
+.hx-top .lg{width:34px;height:34px;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;font-size:9px;font-weight:700}
+.hx-top .mn{display:flex;gap:4px;flex-wrap:wrap}
+.hx-top .mn span{padding:6px 12px;border-radius:4px;font-size:15px;color:#6c7293}
+.hx-top .mn span.on{background:var(--soft);color:var(--main);font-weight:500}
+.hx-top .us{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px}
+.hx-top .us i{font-size:26px;color:var(--main)}
+.hx-sub{display:flex;align-items:center;gap:8px;padding:10px 20px;font-size:14px;color:#959cb6;flex-wrap:wrap}
+.hx-sub b{font-size:19px;color:#434349;font-weight:500;margin-right:8px}
+.hx-body{padding:0 20px 20px;display:grid;gap:20px}
+.hx-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.hx-row.r37{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+@container (max-width:1250px){.hx-row,.hx-row.r37{grid-template-columns:minmax(0,1fr)}}
+.hx .i{font-size:20px;vertical-align:-3px}
+
+.mb{border:1px solid transparent;border-radius:4px;height:36px;padding:0 16px;font:300 16px/34px "Sarabun",sans-serif;letter-spacing:.35px;min-width:90px;background:#fff;color:rgba(0,0,0,.87);box-shadow:0 3px 1px -2px rgba(0,0,0,.2),0 2px 2px 0 rgba(0,0,0,.14),0 1px 5px 0 rgba(0,0,0,.12);cursor:pointer;white-space:nowrap;position:relative}
+.mb.sm{min-width:0;height:32px;line-height:30px;padding:0 12px}
+.mb.save{background:var(--main);border-color:var(--main);color:#fff}
+.mb.green{background:var(--soft);border-color:#f0f7eb;color:var(--main)}
+.mb.blue{background:#f1f6fd;border-color:#f1f6fd;color:#4a90e2}
+.mb.basic{background:#fff;border-color:var(--main);color:var(--main)}
+.mb.red{background:#fdecec;border-color:#fdecec;color:#e53935}
+.mb.icon{min-width:0;padding:0 10px}
+.mb:disabled{opacity:.45;cursor:not-allowed}
+
+.kp{background:#fff;border-radius:4px;box-shadow:0 0 13px 0 rgba(82,63,105,.05);display:flex;flex-direction:column;min-width:0}
+.kp-h{min-height:60px;padding:8px 20px;border-bottom:1px solid var(--hline);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kp-h h3{font-size:20px;font-weight:600;color:var(--main);margin:0 auto 0 0}
+.kp-b{padding:16px 20px;display:grid;gap:12px;align-content:start}
+.ntabs{display:flex;align-self:stretch;margin-bottom:-1px;flex-wrap:wrap}
+.ntabs span{min-width:120px;text-align:center;padding:16px 10px;color:#000;font-weight:600;font-size:16px;border-bottom:2px solid transparent;cursor:pointer}
+.ntabs span.on{border-bottom-color:var(--main);color:var(--main)}
+
+.hx label.lb,.hx .lb{display:block;color:var(--main);font-size:15px;margin-bottom:4px}
+.fc{height:38px;border:1px solid var(--bdin);border-radius:4px;background:#fff;padding:0 12px;font:400 15px/36px "Sarabun",sans-serif;color:#495057;width:100%;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc.sel{position:relative;padding-right:28px}
+.fc.sel::after{content:"\f107";font-family:"Line Awesome Free";font-weight:900;position:absolute;right:10px;top:0;color:#999}
+.fc.fph{color:#bfbfbf}
+.fgrid{display:grid;gap:10px 14px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c12{grid-column:span 12}
+@container (max-width:800px){.fgrid>*{grid-column:span 12}}
+.srch{display:flex;gap:10px;flex-wrap:wrap}
+.srch .fc{width:200px}
+
+.ts{border-collapse:collapse;width:100%}
+.ts th{background:var(--soft);color:var(--main);padding:10px;font-size:15px;font-weight:500;line-height:20px;text-align:left;white-space:nowrap}
+.ts td{padding:4px 10px;font-size:15px;height:38px;background:#fff;border-bottom:1px solid #f2f3f7;vertical-align:middle;color:#595d6e;white-space:nowrap}
+.ts td.n,.ts th.n{text-align:right}
+.ts td.wrap{white-space:normal}
+.ts td .sub{font-size:13px;color:#959cb6;line-height:1.3}
+.ts tr.sel td{background:var(--soft)}
+.ts tr.dim td{color:#b4b8c9}
+.tsc{overflow-x:auto}
+.rad,.cb{display:inline-block;width:16px;height:16px;border:2px solid #0000008a;vertical-align:-3px}
+.rad{border-radius:50%}.rad.on{border-color:#000;box-shadow:inset 0 0 0 3px #fff;background:#000}
+.cb{border-radius:2px}.cb.on{background:#000;border-color:#000;box-shadow:inset 0 0 0 2px #fff}
+.circle-blue{color:#4a90e2;font-size:20px}
+
+/* new or changed parts on an existing screen */
+.nz{outline:2px dashed #fd397a;outline-offset:3px;border-radius:4px;position:relative}
+.nz::before{content:"ใหม่";position:absolute;top:-12px;left:6px;background:#fd397a;color:#fff;font-size:11px;font-weight:700;padding:0 6px;border-radius:3px;line-height:18px;z-index:2;font-family:var(--f)}
+.nz.mz{outline-color:#f59e0b}.nz.mz::before{content:"ปรับ";background:#f59e0b}
+
+.chip{display:inline-block;font-size:13px;font-weight:600;border-radius:12px;padding:0 10px;line-height:22px;white-space:nowrap}
+.chip.ok{background:#e6f9f3;color:#0abb87}
+.chip.wt{background:#fff4de;color:#c98a00}
+.chip.x{background:#fdecec;color:#fd397a}
+.chip.bl{background:#eef1ff;color:#5d78ff}
+.chip.old{background:#f2f3f7;color:#74788d}
+.chip.pay{background:#000;color:#fff}
+.alert{border-radius:4px;padding:10px 14px;font-size:15px}
+.alert.in{background:#eef1ff;color:#3d4ba8}
+.alert.wa{background:#fff8ec;color:#8a5d00}
+.alert.ok{background:#e6f9f3;color:#067a58}
+.alert.er{background:#fdecec;color:#b3163a}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.sc{background:#fff;border:1px solid var(--hline);border-radius:4px;padding:10px 12px;display:grid;gap:0;cursor:pointer}
+.sc.on{border-color:#000;box-shadow:inset 0 0 0 1px #000}
+.sc b{font-size:24px;font-weight:600;color:#434349;line-height:1.2}
+.sc span{font-size:13.5px;color:#959cb6}
+.sc i{font-style:normal;font-size:12px;color:#959cb6}
+
+.res{border:1px solid var(--hline);border-left:4px solid #fd397a;border-radius:4px;padding:10px 12px;display:grid;gap:4px;background:#fff}
+.res.y{border-left-color:#ffb822}
+.res .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:600;color:#434349}
+.res .s{font-size:14.5px}
+.res .fix{font-size:14.5px;background:#f7f8fa;border-radius:4px;padding:6px 10px;color:#434349}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;font-size:15px}
+.kv b{color:var(--main);font-weight:400}
+.mono{font-family:Consolas,monospace;font-size:13.5px}
+.tl{display:grid;gap:0;border-left:2px solid var(--soft);margin-left:6px;padding-left:16px}
+.tl div{position:relative;padding:4px 0 10px;font-size:14.5px}
+.tl div::before{content:"";position:absolute;left:-22px;top:10px;width:10px;height:10px;border-radius:50%;background:#000}
+.tl div.g::before{background:#c4c4c4}
+.tl small{display:block;color:#959cb6;font-size:13px}
+
+/* mat-dialog */
+.ov{position:absolute;inset:56px 0 0 0;background:rgba(0,0,0,.32);display:flex;align-items:flex-start;justify-content:center;padding:30px 16px;z-index:5;overflow:auto}
+.md{background:#fff;border-radius:4px;box-shadow:0 11px 15px -7px rgba(0,0,0,.2),0 24px 38px 3px rgba(0,0,0,.14);width:100%;max-width:1050px;padding:24px;display:grid;gap:14px}
+.md.sm{max-width:620px}
+.md-t{display:flex;align-items:center;gap:10px}
+.md-t h2{margin:0 auto 0 0;font-size:20px;font-weight:600;color:var(--main)}
+.md-t i{font-size:22px;color:#999}
+.md-a{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding-top:4px}
+.bar{height:8px;border-radius:4px;background:#eee;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+
+/* hosp-parameter page */
+.hp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0;background:#fff;border-radius:4px}
+@container (max-width:800px){.hp{grid-template-columns:minmax(0,1fr)}}
+.hp-l{display:grid;gap:8px;padding:12px;align-content:start;border-right:1px solid var(--hline)}
+.hp-l .mb{width:100%;text-align:left;background:#f5f5f5;box-shadow:none;border-color:#f5f5f5}
+.hp-l .mb.on{background:#000;color:#fff}
+.hp-r{padding:16px 20px;display:grid;gap:14px}
+.hp-r h3{font-size:18px;color:#000;border-bottom:1px solid var(--hline);padding-bottom:8px}
+.optrow{display:flex;gap:22px;flex-wrap:wrap;font-size:15.5px;color:#212529}
+</style>
+<style>
+/* scenario guide */
+.guide{position:sticky;top:0;z-index:30;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.gh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gh .gstep{margin-left:auto;font-size:13px;color:var(--muted);font-weight:600}
+.guide p b{color:var(--green)}
+.who{display:inline-block;font-size:12px;font-weight:700;border-radius:3px;padding:0 8px;color:#fff;line-height:20px;background:#000}
+.who.sys{background:#5d78ff}.who.adm{background:#c2410c}.who.nhso{background:#2c5fa8}
+.gend{background:#eaf8e1;color:#2c6600;border-radius:4px;padding:6px 10px;font-size:14.5px}
+.gbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;gap:4px;flex:1;min-width:120px}
+.dots i{height:5px;flex:1;border-radius:3px;background:#e3e3e3}
+.dots i.done{background:#a6cf86}.dots i.now{background:var(--green)}
+.gb{border:1px solid #bbb;background:#fff;border-radius:4px;padding:5px 14px;font-size:14px}
+.gb.primary{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.gb:disabled{opacity:.4;cursor:not-allowed}
+.hl{outline:3px solid #f59e0b!important;outline-offset:3px;animation:pulse 1.4s ease-in-out infinite;cursor:pointer}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
+@media (prefers-reduced-motion:reduce){.hl{animation:none}}
+.nb .sc-d{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.4}
+.nb.on .sc-d{color:#e6f5da}
+.nb.part{background:#eaf8e1}
+.scgo{font-size:13.5px;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ts tr[data-k]{cursor:pointer}
+.spin{display:inline-block;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" aria-label="เลือก Scenario หรือหน้าจอ">
+    <div class="brand"><div class="blogo">HA.OS</div><div><b>Wireframe 13Plus</b><span>ส่งเบิกตรง NHSO Digital Platform</span></div></div>
+    <div class="sep"></div>
+    <div class="ngrp" id="sclist"></div>
+    <div class="sep"></div>
+    <div class="ngrp" id="navlist"></div>
+    <div class="sep"></div>
+    <div class="legend"><span class="pill new">หน้าจอ/ส่วนใหม่</span><span class="pill mod">ปรับของเดิม</span><span class="pill reuse">ใช้ของเดิม</span></div>
+    <p class="muted" style="font-size:13px;margin:0">กรอบประสีชมพู = ส่วนใหม่ · กรอบประสีส้ม = ปรับจากของเดิม · กรอบสีเหลืองกะพริบ = จุดที่ต้องกดในขั้นนั้น · หน้าจอใช้ธีมดำ ehr-13</p>
+    <a href="nhso-13plus-imp-plan.html">← กลับไปที่ Implementation plan</a>
+    <a href="nhso-13plus-activity.html">Activity Diagram →</a>
+  </nav>
+  <main class="main">
+    <div class="guide" id="guide" aria-live="polite"></div>
+    <div class="stage" id="stage"></div>
+  </main>
+  <aside class="chg" id="chg" aria-label="สิ่งที่ต้องทำในหน้านี้"></aside>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
+const chip = (c,t) => `<span class="chip ${c}">${t}</span>`;
+
+/* ================= state ================= */
+const BASE = {channel:'NHSODP', tested:false, sendPhase:'done', filter:null, sel:'12002', tab:'res', checked:['12002'], resent:false, fixed:false};
+let st = {...BASE};
+
+/* ================= frame ================= */
+const TOP = on => `<div class="hx-top"><div class="lg">HA.OS</div><div class="mn">
+  ${['เวชระเบียน','ผู้ป่วยนอก','ผู้ป่วยใน','การเงิน','เรียกเก็บ','ผู้ดูแลระบบ'].map(m=>`<span class="${m===on?'on':''}">${m}</span>`).join('')}
+  </div><div class="us"><span>${on==='ผู้ดูแลระบบ'?'ผู้ดูแลระบบ ตัวอย่าง':'เจ้าหน้าที่เบิก ตัวอย่าง'}</span><i class="las la-user-circle"></i></div></div>`;
+const SUB = (t, d) => `<div class="hx-sub"><b>${t}</b>${d}</div>`;
+
+/* ================= data ================= */
+const ST = {0:['old','0 ยกเลิก'],1:['bl','1 ข้อมูลใหม่'],2:['bl','2 อยู่ระหว่างประมวลผล'],3:['x','3 ไม่ผ่านการตรวจสอบ'],4:['ok','4 ผ่านการตรวจสอบ'],5:['pay','5 ออกรายงานจ่าย'],6:['pay','6 โอนเงินสำเร็จ'],7:['wt','7 อุทธรณ์'],8:['bl','8 ส่งเบิกแล้ว']};
+const CANCEL_OK = [1,3,6,8];
+const rows = () => [
+  {hn:'12002', name:'นางทดสอบ สอง', t:'OPD', seq:'6811000002', s: st.resent?1:3, sent: st.resent?'17/11/2569 16:05':'17/11/2569 14:23', n: st.resent?2:1},
+  {hn:'12001', name:'นายตัวอย่าง หนึ่ง', t:'OPD', seq:'6811000001', s:4, sent:'17/11/2569 14:23', n:1},
+  {hn:'12003', name:'นายสมมุติ สาม', t:'IPD', seq:'6811000003', s:2, sent:'17/11/2569 14:23', n:1},
+  {hn:'12005', name:'เด็กชายตัวอย่าง ห้า', t:'OPD', seq:'6810000005', s:6, sent:'02/10/2569 09:10', n:1},
+  {hn:'12044', name:'นายตัวอย่าง สี่สิบสี่', t:'OPD', seq:'6810000044', s:0, sent:'02/10/2569 09:10', n:1},
+];
+const counts = () => { const c = {1:3,2:7,3:1,4:30,5:0,6:1,7:0,0:1}; if (st.resent){ c[3]=0; c[1]=4; } return c; };
+
+/* ================= screens ================= */
+const S = {};
+
+S.round = {
+  k:'S1', name:'ตรวจสอบรอบส่งเบิก', tag:'mod', grp:'งานเรียกเก็บ',
+  chg:[['mod','Toolbar portlet "รอบการส่งเบิก": ปุ่ม <b>ตรวจ 13Plus</b> (เปิด S2) และ <b>ส่ง 13Plus</b> (เปิด S3) ใช้ได้เมื่อรอบปิดแล้วเท่านั้น'],
+       ['mod','แสดงปุ่ม <b>ส่ง FDH</b> หรือปุ่ม 13Plus ตามค่า "ช่องทางส่งเบิก" (S6)'],
+       ['mod','ตารางรอบ: คอลัมน์ <b>13Plus</b> แสดง "ส่งแล้ว x/y" และจำนวนที่ไม่ผ่าน'],
+       ['mod','received-list: คอลัมน์ <b>สถานะ 13Plus</b> คลิกแล้วเปิด S4 โดยกรองเฉพาะรายการนั้น'],
+       ['reuse','ส่วนข้อมูลผู้ป่วย / รายละเอียดการรักษา / รหัสโรค ด้านล่างใช้ของเดิม']],
+  html:() => {
+    const sent = st.sendPhase==='none' ? chip('old','ยังไม่ส่ง') : chip('x','ส่งแล้ว 46/50 · ไม่ผ่าน 2');
+    const fdh = st.channel!=='NHSODP' ? `<button class="mb save" data-k="btn-fdh">ส่ง FDH</button>` : '';
+    const np = st.channel!=='FDH' ? `<span class="nz" style="display:inline-flex;gap:8px"><button class="mb basic" data-k="btn-check" data-go="check">ตรวจ 13Plus</button><button class="mb save" data-k="btn-send" data-go="send">ส่ง 13Plus</button></span>` : '';
+    const pat = [
+      ['68110001','12001/68','นายตัวอย่าง หนึ่ง','OPD','1,250.00', st.sendPhase==='none'?chip('old','ยังไม่ส่ง'):chip('ok','4 ผ่านการตรวจสอบ')],
+      ['68110002','12002/68','นางทดสอบ สอง','OPD','860.00', st.sendPhase==='none'?chip('old','ยังไม่ส่ง'):chip('x','3 ไม่ผ่านการตรวจสอบ')],
+      ['68110003','12003/68','นายสมมุติ สาม','IPD','18,420.00', st.sendPhase==='none'?chip('old','ยังไม่ส่ง'):chip('bl','2 อยู่ระหว่างประมวลผล')],
+      ['68110004','12004/68','นางสาวจำลอง สี่','OPD','540.00', chip('wt','ยังไม่ส่ง · ขาดข้อมูล')],
+    ];
+    return `${TOP('เรียกเก็บ')}${SUB('ตรวจสอบรอบส่งเบิก','งานการเงิน • งานเรียกเก็บ')}
+  <div class="hx-body"><div class="hx-row">
+    <div class="kp"><div class="kp-h"><h3>รอบการส่งเบิก</h3>
+      <span style="font-size:15px"><span class="cb"></span> Format HN</span>${fdh}${np}
+      <button class="mb basic icon"><i class="las la-file-export i"></i></button>
+      <button class="mb save icon"><i class="las la-plus i"></i></button></div>
+      <div class="kp-b">
+        <div class="srch"><div class="fc fph">เลขที่รอบการส่งเบิก</div><div class="fc sel fph">สิทธิการรักษา</div></div>
+        <div class="tsc"><table class="ts"><thead><tr><th>เลือก</th><th>ชื่อรอบส่งเบิก</th><th>สิทธิการรักษา</th><th>ปิดรอบ?</th><th>OpdIpd</th><th class="n">จำนวนเงิน</th><th class="nz">13Plus</th><th></th></tr></thead><tbody>
+          <tr class="sel" data-k="round-1"><td><span class="rad on"></span></td><td>6811-UCS-01</td><td>หลักประกันสุขภาพถ้วนหน้า</td><td><i class="la la-check"></i></td><td>OPD</td><td class="n">48,250.00</td><td data-k="round-1-st">${sent}</td><td><i class="las la-edit circle-blue"></i></td></tr>
+          <tr><td><span class="rad"></span></td><td>6811-UCS-02</td><td>หลักประกันสุขภาพถ้วนหน้า</td><td><i class="la la-check"></i></td><td>IPD</td><td class="n">312,900.00</td><td>${chip('ok','ส่งแล้ว 12/12')}</td><td><i class="las la-edit circle-blue"></i></td></tr>
+          <tr><td><span class="rad"></span></td><td>6811-UCS-03</td><td>หลักประกันสุขภาพถ้วนหน้า</td><td></td><td>OPD</td><td class="n">9,870.00</td><td>${chip('old','ยังไม่ปิดรอบ')}</td><td><i class="las la-edit circle-blue"></i></td></tr>
+        </tbody></table></div>
+      </div></div>
+    <div class="kp"><div class="kp-h"><h3>รายการข้อมูลเรียกเก็บ</h3></div>
+      <div class="kp-b"><div class="tsc"><table class="ts"><thead><tr><th>Invoice No.</th><th>HN</th><th>ชื่อผู้ป่วย</th><th>OPD/IPD</th><th class="n">จำนวนเงินรวม</th><th class="nz mz">สถานะ 13Plus</th></tr></thead><tbody>
+        ${pat.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td class="n">${p[4]}</td><td>${p[5]}</td></tr>`).join('')}
+      </tbody></table></div></div></div>
+  </div>
+  <div class="hx-row"><div class="kp"><div class="kp-h"><h3>ข้อมูลผู้ป่วย</h3></div><div class="kp-b muted">(patient-opd-desing1 · ของเดิม)</div></div>
+  <div class="kp"><div class="kp-h"><h3>รายละเอียดการรักษา</h3></div><div class="kp-b muted">(summary-invoice-detail · list-icds · ของเดิม)</div></div></div></div>`;
+  }
+};
+
+S.check = {
+  k:'S2', name:'Popup ตรวจก่อนส่ง', tag:'new', grp:'งานเรียกเก็บ',
+  chg:[['new','Dialog ใหม่ เรียก API <code>POST nhsodp/rounds/{id}/validate</code> สร้าง JSON แต่ไม่ส่งออกไป'],
+       ['new','สรุปจำนวน visit ที่พร้อมส่ง / ขาดข้อมูล แยกตามแฟ้ม'],
+       ['new','ตารางปัญหา: แฟ้ม · ฟิลด์ · ปัญหา · วิธีแก้ · ลิงก์ไปหน้าที่ต้องแก้'],
+       ['new','ปุ่ม <b>ส่งเฉพาะที่พร้อม</b> ส่วนที่ไม่ผ่านยังอยู่ในสถานะ "ยังไม่ส่ง"'],
+       ['new','Export Excel ส่งให้ทีม master data']],
+  html:() => S.round.html() + `<div class="ov"><div class="md">
+    <div class="md-t"><h2>ตรวจข้อมูลก่อนส่ง 13Plus · รอบ 6811-UCS-01</h2><i class="las la-times"></i></div>
+    <div class="cards" data-k="check-sum">
+      <div class="sc"><b>50</b><span>visit ในรอบ</span></div>
+      <div class="sc"><b style="color:#0abb87">46</b><span>พร้อมส่ง</span></div>
+      <div class="sc"><b style="color:#fd397a">4</b><span>ขาดข้อมูล</span></div>
+      <div class="sc"><b>3</b><span>แฟ้มที่มีปัญหา</span><i>CHAD · Practitioner · OPD</i></div>
+    </div>
+    <div class="tsc" data-k="check-tbl"><table class="ts"><thead><tr><th>HN</th><th>ชื่อผู้ป่วย</th><th>แฟ้ม</th><th>ฟิลด์</th><th>ปัญหา</th><th>วิธีแก้</th><th></th></tr></thead><tbody>
+      <tr><td>12004/68</td><td>นางสาวจำลอง สี่</td><td>CHAD</td><td class="mono">STDCODE</td><td class="wrap">ค่าบริการ "ทำแผลขนาดเล็ก" (LOCAL 55021) ยังไม่ได้ map รหัสมาตรฐาน</td><td class="wrap">กำหนดรหัสมาตรฐานที่ Master ค่าบริการ</td><td><button class="mb blue sm">ไปแก้</button></td></tr>
+      <tr><td>12004/68</td><td>นางสาวจำลอง สี่</td><td>Practitioner</td><td class="mono">PROFESSION_ID</td><td class="wrap">แพทย์ผู้ตรวจไม่มีเลขใบประกอบวิชาชีพ</td><td class="wrap">เพิ่มเลขใบประกอบที่ข้อมูลผู้ใช้</td><td><button class="mb blue sm">ไปแก้</button></td></tr>
+      <tr><td>12011/68</td><td>นายตัวอย่าง สิบเอ็ด</td><td>OPD</td><td class="mono">SBP / DBP</td><td class="wrap">ไม่มีค่าความดันโลหิตของ visit นี้</td><td class="wrap">บันทึกสัญญาณชีพย้อนหลัง</td><td><button class="mb blue sm">ไปแก้</button></td></tr>
+      <tr><td>12020/68</td><td>นางตัวอย่าง ยี่สิบ</td><td>CHAD</td><td class="mono">PERMITNO</td><td class="wrap">ยา Amoxicillin 500 mg ไม่มีเลขทะเบียนยา</td><td class="wrap">เพิ่มเลขทะเบียนที่ Master ยา</td><td><button class="mb blue sm">ไปแก้</button></td></tr>
+    </tbody></table></div>
+    <div class="md-a"><button class="mb basic"><i class="las la-file-excel i"></i> Export Excel</button><button class="mb basic">ปิด</button><button class="mb save" data-k="btn-sendready" data-go="send">ส่งเฉพาะที่พร้อม (46)</button></div>
+  </div></div>`
+};
+
+S.send = {
+  k:'S3', name:'Popup ผลการส่ง', tag:'new', grp:'งานเรียกเก็บ',
+  chg:[['new','Dialog ใหม่ เรียก <code>POST nhsodp/rounds/{id}/send</code> แบบ background job แล้ว polling ความคืบหน้า'],
+       ['new','แถบความคืบหน้า + จำนวน SAVED / INVALID / ผิดพลาดจากเครือข่าย'],
+       ['new','ตาราง INVALID พร้อม message ที่ สปสช. ตอบกลับ'],
+       ['new','ปุ่ม <b>ไปหน้าติดตามสถานะ</b> เปิด S4 กรองตามรอบนี้']],
+  html:() => S.round.html() + `<div class="ov"><div class="md">
+    <div class="md-t"><h2>ส่ง 13Plus · รอบ 6811-UCS-01</h2><i class="las la-times"></i></div>
+    ${st.sendPhase==='progress' ? `
+    <div class="alert in" data-k="send-prog"><i class="las la-circle-notch spin i"></i> กำลังส่งชุดที่ 1/1 (46 visit) · sign-on สำเร็จ · request-id <span class="mono">1525120261117142311045</span></div>
+    <div class="bar"><i style="width:40%;background:#5d78ff"></i></div>
+    <p class="muted" style="font-size:14px">ปิดหน้าต่างนี้ได้ ระบบส่งต่อในเบื้องหลัง แล้วแสดงผลที่คอลัมน์ 13Plus ของรอบ</p>
+    <div class="md-a"><button class="mb basic">ซ่อน</button><button class="mb save" data-k="btn-wait">รอผล</button></div>` : `
+    <div class="alert ok" data-k="send-done"><i class="las la-check-circle i"></i> ส่งเสร็จ 46 visit ใน 1 ชุด · ใช้เวลา 18 วินาที</div>
+    <div class="bar"><i style="width:96%;background:#0abb87"></i><i style="width:4%;background:#fd397a"></i></div>
+    <div class="cards">
+      <div class="sc"><b style="color:#0abb87">44</b><span>SAVED · รับเข้าระบบแล้ว</span></div>
+      <div class="sc"><b style="color:#fd397a">2</b><span>INVALID · ถูกปฏิเสธ</span></div>
+      <div class="sc"><b>0</b><span>ผิดพลาดจากเครือข่าย</span><i>จะ retry อัตโนมัติ</i></div>
+      <div class="sc"><b>4</b><span>ไม่ได้ส่ง</span><i>ขาดข้อมูลจาก S2</i></div>
+    </div>
+    <div class="tsc" data-k="send-invalid"><table class="ts"><thead><tr><th>HN</th><th>SEQ</th><th>สถานะ</th><th>ข้อความจาก สปสช.</th></tr></thead><tbody>
+      <tr><td>12019/68</td><td class="mono">6811000019</td><td>${chip('x','INVALID')}</td><td class="wrap mono">Unmarshal type error: expected=int, got=string, field=stdDatas.opd.DBP</td></tr>
+      <tr><td>12031/68</td><td class="mono">6811000031</td><td>${chip('x','INVALID')}</td><td class="wrap">Seq.[6811000031] ซ้ำกับข้อมูลที่กำลังประมวลผล</td></tr>
+    </tbody></table></div>
+    <div class="md-a"><button class="mb basic">ปิด</button><button class="mb save" data-k="btn-totrack" data-go="track">ไปหน้าติดตามสถานะ</button></div>`}
+  </div></div>`
+};
+
+function detail(){
+  const r = rows().find(x=>x.hn===st.sel) || rows()[0];
+  const tabs = [['res','ผลตรวจ'],['pay','ยอดจ่าย'],['hist','ประวัติการส่ง']].map(([k,t])=>`<span class="${st.tab===k?'on':''}" data-k="tab-${k}" data-tab="${k}">${t}</span>`).join('');
+  let body = `<div class="kv"><b>HN</b><span>${r.hn}/68 ${r.name}</span><b>uid</b><span class="mono">${r.hn==='12002'&&st.resent?'5c0d9e21-77aa-4b0e-9f3c-1e8c2d6a0b44':'b7e1cc0a-1cba-4120-a8ad-c03ab3a4'+r.hn.slice(1)}</span><b>สถานะ</b><span>${chip(...ST[r.s])}</span></div>`;
+  if (st.tab==='res'){
+    if (r.s===3) body += `<div data-k="res-list" style="display:grid;gap:10px">
+      <div class="res"><div class="h">${chip('x','R103')} allowClaim = N</div><div class="s">แฟ้มที่ 9 Seq.${r.seq} ไม่มี AEDATE กรณี UCAE = A</div><div class="fix"><b>วิธีแก้:</b> ระบุวันที่เกิดอุบัติเหตุ เมื่อ UCAE = A</div></div>
+      <div class="res"><div class="h">${chip('x','R103')} allowClaim = N</div><div class="s">แฟ้มที่ 9 Seq.${r.seq} ไม่มี AETIME กรณี UCAE = A</div><div class="fix"><b>วิธีแก้:</b> ระบุเวลาเกิดอุบัติเหตุ เมื่อ UCAE = A</div></div></div>
+      <div class="alert ${st.fixed?'ok':'in'}" data-k="fix-note">${st.fixed?'<i class="las la-check i"></i> แก้ AEDATE/AETIME ที่หน้า visit แล้ว พร้อมยกเลิกและส่งใหม่':'แก้ข้อมูลที่หน้า visit (หน้าจอเดิม) แล้วกด <b>ยกเลิก</b> → <b>ส่งใหม่</b>'}</div>`;
+    else if (r.s===1) body += `<div class="alert in" data-k="res-new">ส่งครั้งที่ ${r.n} เมื่อ ${r.sent} · ได้ SAVED แล้ว รอ สปสช. ตรวจ (Batch จะติดตามให้ทุก 3 ชม.)</div>`;
+    else if (r.s===2) body += `<div class="alert in">สปสช. กำลังประมวลผล ยังไม่มีผลตรวจ · ยกเลิกไม่ได้ในสถานะนี้</div>`;
+    else if (r.s===0) body += `<div class="alert wa">รายการนี้ถูกยกเลิกแล้ว</div>`;
+    else body += `<div class="alert ok"><i class="las la-check i"></i> ไม่มี error · allowClaim = Y</div>`;
+  }
+  if (st.tab==='pay'){
+    if (r.s===5 || r.s===6) body += `<div class="tsc" data-k="pay-tbl"><table class="ts"><thead><tr><th>BillGrcs</th><th>stdCode</th><th class="n">จำนวน</th><th class="n">เบิก</th><th class="n">จ่ายได้</th></tr></thead><tbody>
+            <tr><td>12</td><td class="mono">55020</td><td class="n">1</td><td class="n">200.00</td><td class="n">200.00</td></tr>
+            <tr><td>03</td><td class="mono">666173</td><td class="n">30</td><td class="n">90.00</td><td class="n" style="color:#fd397a">60.00</td></tr>
+            <tr><td colspan="3"><b>รวม</b></td><td class="n"><b>290.00</b></td><td class="n"><b>260.00</b></td></tr>
+          </tbody></table></div>
+          <div class="kv"><b>repNo</b><span class="mono">OP_0012_6812_57_1</span><b>docNo</b><span>6.70/65/00212</span><b>วันที่โอน</b><span>22/12/2569</span></div>
+          <div class="alert wa">ยาจ่ายได้น้อยกว่าที่เบิก 30.00 บาท (จ่ายตามราคากลาง)</div>`;
+    else body += `<div class="alert in">ยอดจ่ายจะแสดงเมื่อสถานะถึง 5 ออกรายงานจ่าย หรือ 6 โอนเงินสำเร็จ</div>`;
+  }
+  if (st.tab==='hist'){
+    body += `<div class="tl" data-k="hist">
+      <div>ส่งครั้งที่ 1 · SAVED<small>17/11/2569 14:23 · request-id 1525120261117142311045</small></div>
+      <div>ติดตาม: 3 ไม่ผ่านการตรวจสอบ (R103 × 2)<small>17/11/2569 15:00 · Batch</small></div>
+      ${r.hn==='12002'&&st.resent?`<div>ยกเลิก · status Y<small>17/11/2569 16:05 · เจ้าหน้าที่เบิก ตัวอย่าง · IsCurrent เดิม = 0</small></div>
+      <div>ส่งครั้งที่ 2 · SAVED<small>17/11/2569 16:05 · แถวใหม่ IsCurrent = 1</small></div>`:`<div class="g">รอแก้ไขแล้วยกเลิก/ส่งใหม่</div>`}
+    </div>`;
+  }
+  return `<div class="kp nz"><div class="kp-h" style="padding-bottom:0"><div class="ntabs">${tabs}</div></div><div class="kp-b">${body}</div></div>`;
+}
+
+S.track = {
+  k:'S4', name:'ติดตามสถานะ 13Plus', tag:'new', grp:'งานเรียกเก็บ',
+  chg:[['new','Route ใหม่ <code>/finance/reimbursement/nhsodp-tracks</code> ใช้ permission <code>REIMBURSEMENT_REIMBURSE_ROUND</code>'],
+       ['new','การ์ดนับตาม recordStatus กดแล้วกรองตาราง'],
+       ['new','ตาราง: เลือกหลายแถวได้ ส่วนปุ่มยกเลิกจะเปิดเฉพาะสถานะที่ยกเลิกได้ (1, 3, 6, 8)'],
+       ['new','แท็บ ผลตรวจ / ยอดจ่าย / ประวัติการส่ง'],
+       ['new','ปุ่ม <b>ติดตามตอนนี้</b> เรียก status-tracks ทันที โดยไม่ต้องรอ Batch']],
+  html:(overlay='') => {
+    const c = counts(), R = rows().filter(r => st.filter===null || r.s===st.filter);
+    const card = (n,lab) => `<div class="sc ${st.filter===n?'on':''}" data-k="card-${n}" data-filter="${n}"><b ${n===3&&c[3]?'style="color:#fd397a"':''}>${c[n]}</b><span>${lab}</span></div>`;
+    return `${TOP('เรียกเก็บ')}${SUB('ติดตามสถานะส่งเบิก 13Plus','งานการเงิน • งานเรียกเก็บ')}
+  <div class="hx-body">
+    <div class="kp nz"><div class="kp-b">
+      <div class="fgrid">
+        <div class="c3"><span class="lb">รอบส่งเบิก</span><div class="fc sel">6811-UCS-01</div></div>
+        <div class="c3"><span class="lb">วันที่ส่ง</span><div class="fc">01/10/2569 - 17/11/2569</div></div>
+        <div class="c2"><span class="lb">HN / SEQ</span><div class="fc fph">ค้นหา</div></div>
+        <div class="c2"><span class="lb">OPD/IPD</span><div class="fc sel">ทั้งหมด</div></div>
+        <div class="c2" style="align-self:end"><button class="mb save" style="width:100%" data-filter="all"><i class="las la-search i"></i> ค้นหา</button></div>
+      </div>
+      <div class="cards">${card(1,'1 ข้อมูลใหม่')}${card(2,'2 ระหว่างประมวลผล')}${card(3,'3 ไม่ผ่านตรวจสอบ')}${card(4,'4 ผ่านตรวจสอบ')}${card(5,'5 ออกรายงานจ่าย')}${card(6,'6 โอนเงินสำเร็จ')}${card(7,'7 อุทธรณ์')}${card(0,'0 ยกเลิก')}</div>
+    </div></div>
+    <div class="hx-row r37">
+      <div class="kp nz"><div class="kp-h"><h3>รายการที่ส่ง</h3>
+        <span class="muted" style="font-size:14px">ติดตามล่าสุด 17/11/2569 15:00</span>
+        <button class="mb basic sm" data-k="btn-tracknow"><i class="las la-sync i"></i> ติดตามตอนนี้</button>
+        <button class="mb red sm" data-k="btn-cancel" data-go="cancel">ยกเลิกที่เลือก</button>
+        <button class="mb save sm" data-k="btn-resend">ส่งใหม่ที่เลือก</button></div>
+        <div class="kp-b"><div class="tsc"><table class="ts"><thead><tr><th><span class="cb"></span></th><th>HN</th><th>ชื่อผู้ป่วย</th><th>ประเภท</th><th>recordStatus</th><th>ยกเลิกได้</th><th>วันที่ส่ง</th></tr></thead><tbody>
+          ${R.length ? R.map(r=>`<tr class="${r.hn===st.sel?'sel':''} ${r.s===0?'dim':''}" data-k="row-${r.hn}" data-row="${r.hn}"><td><span class="cb ${st.checked.includes(r.hn)?'on':''}"></span></td><td>${r.hn}/68</td><td>${r.name}</td><td>${r.t}</td><td>${chip(...ST[r.s])}</td><td>${r.s===0?'–':CANCEL_OK.includes(r.s)?'ได้':'ไม่ได้'}</td><td>${r.sent}</td></tr>`).join('') : `<tr><td colspan="7" class="muted">ไม่มีรายการในสถานะนี้ (ตัวอย่างแสดงไม่ครบทุกแถว)</td></tr>`}
+        </tbody></table></div></div></div>
+      ${detail()}
+    </div>
+  </div>${overlay}`;
+  }
+};
+
+S.cancel = {
+  k:'S5', name:'Popup ยืนยันยกเลิก', tag:'new', grp:'งานเรียกเก็บ',
+  chg:[['new','Dialog ยืนยัน แยกยกเลิกได้ / ไม่ได้ตามตาราง recordStatus'],['new','แสดงผล E01–E07 รายตัวหลังยกเลิก'],['new','ตัวเลือก "ส่งใหม่ทันทีหลังยกเลิก"']],
+  html:() => {
+    const sel = rows().filter(r => st.checked.includes(r.hn)), ok = sel.filter(r => CANCEL_OK.includes(r.s));
+    return S.track.html(`<div class="ov"><div class="md sm">
+    <div class="md-t"><h2>ยืนยันยกเลิกข้อมูลที่ส่ง 13Plus</h2><i class="las la-times" data-k="btn-x" data-go="track"></i></div>
+    ${ok.length ? `<div class="alert wa">ยกเลิกแล้วต้องส่งใหม่ ไม่เช่นนั้น visit นี้จะไม่ได้รับเงิน</div>` : `<div class="alert er" data-k="cancel-none">ไม่มีรายการที่ยกเลิกได้ · สถานะ 2 อยู่ระหว่างประมวลผล ต้องรอให้ สปสช. ตรวจเสร็จก่อน</div>`}
+    <table class="ts" data-k="cancel-tbl"><thead><tr><th>HN</th><th>สถานะ</th><th>ผล</th></tr></thead><tbody>
+      ${sel.map(r => CANCEL_OK.includes(r.s) ? `<tr><td>${r.hn}/68</td><td>${chip(...ST[r.s])}</td><td>${chip('ok','ยกเลิกได้')}</td></tr>` : `<tr class="dim"><td>${r.hn}/68</td><td>${chip(...ST[r.s])}</td><td>ยกเลิกไม่ได้ · ข้าม</td></tr>`).join('')}
+    </tbody></table>
+    ${ok.length ? `<div style="font-size:15px;color:#212529"><span class="cb on"></span> ส่งใหม่ทันทีหลังยกเลิกสำเร็จ</div>` : ''}
+    <div class="md-a"><button class="mb basic" data-k="btn-close" data-go="track">ปิด</button><button class="mb save" data-k="btn-confirm" ${ok.length?'':'disabled'}>ยืนยันยกเลิก (${ok.length})</button></div>
+  </div></div>`);
+  }
+};
+
+S.param = {
+  k:'S6', name:'กำหนด Parameter · ช่องทางส่งเบิก', tag:'mod', grp:'ผู้ดูแลระบบ',
+  chg:[['mod','ปุ่มเมนูซ้าย + mat-expansion-panel ใหม่ ตามแบบหัวข้อ NAPPLUS เดิม'],
+       ['new','ช่องทางส่งเบิก: FDH / NHSO DP / ทั้งสอง (เฉพาะช่วง pilot) → <code>TBM_HOSP_PARAMETERS.ClaimChannel</code>'],
+       ['new','ขนาดชุดส่ง และรอบ Batch (อ่านจาก config แสดงอย่างเดียว)'],
+       ['new','ปุ่ม <b>ทดสอบเชื่อมต่อ</b> เรียก sign-on จริงแล้วแสดงผล (ไม่แสดง token)']],
+  html:() => `${TOP('ผู้ดูแลระบบ')}${SUB('กำหนด Parameter','ผู้ดูแลระบบ')}
+  <div class="hx-body"><div class="hp">
+    <div class="hp-l"><button class="mb">งานคลังยาและวัสดุ</button><button class="mb">งาน MophClaim</button><button class="mb">ตั้งค่า PHR</button><button class="mb">NAPPLUS</button><button class="mb on nz">ส่งเบิก NHSO DP</button></div>
+    <div class="hp-r nz"><h3>Parameter งานส่งเบิก NHSO Digital Platform (13Plus)</h3>
+      <div><span class="lb">ช่องทางส่งเบิก</span><div class="optrow">
+        <span><span class="rad ${st.channel==='FDH'?'on':''}"></span> FDH (เดิม)</span>
+        <span data-k="opt-nhso"><span class="rad ${st.channel==='NHSODP'?'on':''}"></span> NHSO Digital Platform</span>
+        <span><span class="rad ${st.channel==='BOTH'?'on':''}"></span> ทั้งสองช่องทาง (pilot)</span></div></div>
+      <div class="fgrid">
+        <div class="c4"><span class="lb">Environment</span><div class="fc" style="background:#f7f8fa">UAT</div></div>
+        <div class="c4"><span class="lb">hcode (client_id)</span><div class="fc" style="background:#f7f8fa">15251</div></div>
+        <div class="c4"><span class="lb">client_secret / source key</span><div class="fc" style="background:#f7f8fa">ตั้งค่าแล้วใน appsettings</div></div>
+        <div class="c4"><span class="lb">ส่งชุดละ (visit)</span><div class="fc" style="background:#f7f8fa">50</div></div>
+        <div class="c4"><span class="lb">ติดตามสถานะอัตโนมัติ</span><div class="fc" style="background:#f7f8fa">ทุก 3 ชั่วโมง</div></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="mb basic" data-k="btn-test">ทดสอบเชื่อมต่อ</button><span data-k="test-res">${st.tested?chip('ok','sign-on สำเร็จ 17/11/2569 15:02'):chip('old','ยังไม่ได้ทดสอบ')}</span></div>
+      <div class="alert er" style="font-size:14px">ถ้าได้ <b>0401 Decrypt failed</b> แปลว่า public key ไม่ตรงกับ environment ส่วน <b>0403 Unauthorize</b> แปลว่า client_secret ไม่ถูกต้องหรือหมดอายุ</div>
+      <div class="md-a"><button class="mb save" data-k="btn-save">บันทึก</button></div>
+    </div>
+  </div></div>`
+};
+
+/* ================= scenarios ================= */
+const SC = [
+ {id:'sc1', name:'ส่งรอบเบิกครั้งแรก', d:'ปิดรอบ → ตรวจ → ส่ง → ดูผล', steps:[
+   {scr:'round', set:{sendPhase:'none'}, who:'เจ้าหน้าที่เบิก', hl:'round-1', t:'รอบ <b>6811-UCS-01</b> ปิดแล้ว ยังไม่เคยส่ง 13Plus คอลัมน์ 13Plus แสดง "ยังไม่ส่ง" · <b>กดที่รอบ</b> เพื่อเลือก'},
+   {scr:'round', set:{sendPhase:'none'}, who:'เจ้าหน้าที่เบิก', hl:'btn-check', t:'ก่อนส่งให้ตรวจข้อมูลก่อน · กด <b>ตรวจ 13Plus</b> ระบบจะสร้าง JSON แต่ยังไม่ส่งออกไปที่ สปสช.'},
+   {scr:'check', set:{sendPhase:'none'}, who:'HA.OS', hl:'check-tbl', t:'พบ 4 visit ขาดข้อมูล เช่น ค่าบริการยังไม่มี STDCODE หรือแพทย์ไม่มีเลขใบประกอบ ปุ่ม <b>ไปแก้</b> พาไปหน้าที่ต้องแก้ · กดที่ตารางเพื่อไปต่อ'},
+   {scr:'check', set:{sendPhase:'none'}, who:'เจ้าหน้าที่เบิก', hl:'btn-sendready', t:'ตัดสินใจส่ง 46 visit ที่พร้อมก่อน ส่วน 4 visit ที่เหลือแก้แล้วค่อยส่งทีหลัง · กด <b>ส่งเฉพาะที่พร้อม</b>'},
+   {scr:'send', set:{sendPhase:'progress'}, who:'HA.OS', hl:'btn-wait', t:'ระบบ sign-on (มี token อยู่แล้วก็ใช้ต่อ) แล้วส่งชุดละ 50 visit ทำงานในเบื้องหลัง ปิดหน้าต่างได้ · กด <b>รอผล</b>'},
+   {scr:'send', set:{sendPhase:'done'}, who:'NHSO DP', hl:'send-invalid', t:'สปสช. ตอบกลับทันที <b>SAVED 44</b> และ <b>INVALID 2</b> (type ผิด / SEQ ซ้ำ) ทั้ง 2 รายการนี้เป็นปัญหาฝั่งโค้ดหรือข้อมูล ต้องแก้แล้วส่งใหม่ · กดที่ตารางเพื่อไปต่อ'},
+   {scr:'send', set:{sendPhase:'done'}, who:'เจ้าหน้าที่เบิก', hl:'btn-totrack', t:'SAVED ยังไม่ได้แปลว่าผ่าน ผลตรวจจริงจะมาทีหลัง · กด <b>ไปหน้าติดตามสถานะ</b>'},
+   {scr:'track', set:{sendPhase:'done', filter:null, sel:'12001', tab:'res'}, who:'HA.OS Batch', hl:'card-4', t:'3 ชม. ต่อมา Batch เรียก status-tracks ให้อัตโนมัติ การ์ดด้านบนนับตามสถานะ ส่วนใหญ่ <b>4 ผ่านการตรวจสอบ</b> · กดการ์ดเพื่อกรอง'},
+   {scr:'track', set:{filter:4, sel:'12001', tab:'res'}, who:'เจ้าหน้าที่เบิก', t:'รายการที่ผ่านไม่ต้องทำอะไรต่อ รอ สปสช. ออกรายงานจ่ายและโอนเงิน รายการที่ไม่ผ่านดูต่อที่ Scenario 2', end:true}
+ ]},
+ {id:'sc2', name:'ไม่ผ่านตรวจสอบ → แก้ → ส่งใหม่', d:'อ่าน error → แก้ → ยกเลิก → ส่งใหม่', steps:[
+   {scr:'track', set:{filter:null, sel:'12001', tab:'res', resent:false, fixed:false, checked:[]}, who:'เจ้าหน้าที่เบิก', hl:'card-3', t:'การ์ด <b>3 ไม่ผ่านตรวจสอบ</b> มี 1 รายการ · กดการ์ดเพื่อกรอง'},
+   {scr:'track', set:{filter:3, sel:'12001', checked:[]}, who:'เจ้าหน้าที่เบิก', hl:'row-12002', t:'กดที่แถว <b>12002/68</b> เพื่อดูผลตรวจ'},
+   {scr:'track', set:{filter:3, sel:'12002', tab:'res', checked:['12002']}, who:'NHSO DP', hl:'res-list', t:'สปสช. ส่ง code <b>R103</b> พร้อม <b>วิธีแก้</b>: visit นี้ระบุว่าเป็นอุบัติเหตุ (UCAE = A) แต่ไม่ได้ใส่วันเวลาที่เกิดเหตุ · กดที่รายการเพื่อไปต่อ'},
+   {scr:'track', set:{filter:3, sel:'12002', tab:'res', fixed:true, checked:['12002']}, who:'เจ้าหน้าที่เบิก', hl:'btn-cancel', t:'เจ้าหน้าที่ไปเติมวันเวลาที่เกิดเหตุที่หน้า visit (หน้าจอเดิม) แล้วกลับมา เลือกแถวไว้แล้ว · กด <b>ยกเลิกที่เลือก</b>'},
+   {scr:'cancel', set:{checked:['12002']}, who:'HA.OS', hl:'btn-confirm', t:'ระบบเช็กว่าสถานะ 3 ยกเลิกได้ และติ๊ก "ส่งใหม่ทันที" ไว้ให้ · กด <b>ยืนยันยกเลิก</b>'},
+   {scr:'track', set:{resent:true, filter:null, sel:'12002', tab:'res', checked:[]}, who:'NHSO DP', hl:'row-12002', t:'ระบบเรียก cancel ได้ Y แล้วส่ง JSON ใหม่ ได้ SAVED แถวนี้จึงกลับเป็น <b>1 ข้อมูลใหม่ (ส่งครั้งที่ 2)</b> · กดที่แถวเพื่อไปต่อ'},
+   {scr:'track', set:{resent:true, sel:'12002', tab:'res'}, who:'เจ้าหน้าที่เบิก', hl:'tab-hist', t:'กดแท็บ <b>ประวัติการส่ง</b>'},
+   {scr:'track', set:{resent:true, sel:'12002', tab:'hist'}, who:'HA.OS', hl:'hist', t:'ประวัติไม่หาย: ส่งครั้งที่ 1 → ไม่ผ่าน → ยกเลิก → ส่งครั้งที่ 2 (เพิ่มแถวใหม่ IsCurrent = 1) จากนี้ Batch จะติดตามให้ต่อ', end:true}
+ ]},
+ {id:'sc3', name:'ยกเลิกไม่ได้', d:'สถานะ 2 ระหว่างประมวลผล', steps:[
+   {scr:'track', set:{filter:null, sel:'12003', tab:'res', checked:['12003'], resent:false}, who:'เจ้าหน้าที่เบิก', hl:'row-12003', t:'รายการ <b>12003/68</b> (IPD) อยู่ในสถานะ 2 แต่เจ้าหน้าที่อยากแก้ค่าห้อง จึงเลือกแถวไว้ · กดที่แถว'},
+   {scr:'track', set:{sel:'12003', checked:['12003']}, who:'เจ้าหน้าที่เบิก', hl:'btn-cancel', t:'กด <b>ยกเลิกที่เลือก</b>'},
+   {scr:'cancel', set:{checked:['12003']}, who:'HA.OS', hl:'cancel-none', t:'ตามสเปก สถานะ 2 <b>ยกเลิกไม่ได้</b> ระบบจึงปิดปุ่มยืนยันไว้ ไม่ต้องยิง API ให้ได้ error กลับมา · กดที่ข้อความเพื่อไปต่อ'},
+   {scr:'cancel', set:{checked:['12003']}, who:'เจ้าหน้าที่เบิก', hl:'btn-close', t:'กด <b>ปิด</b> แล้วรอให้ สปสช. ตรวจเสร็จ ถ้าได้สถานะ 3 ค่อยยกเลิกตาม Scenario 2'},
+   {scr:'track', set:{sel:'12003', checked:[]}, who:'เจ้าหน้าที่เบิก', t:'ถ้าตรวจผ่าน (สถานะ 4) จะยกเลิกไม่ได้จนกว่าจะถึงขั้นโอนเงิน (6) ประเด็นนี้ต้องคุยกับ สปสช. ว่าจะขอแก้ข้อมูลได้ทางไหน (อุทธรณ์ = 7)', end:true}
+ ]},
+ {id:'sc4', name:'ดูยอดจ่าย / กระทบยอด', d:'โอนเงินแล้ว → ยอดจ่ายรายรายการ', steps:[
+   {scr:'track', set:{filter:null, sel:'12001', tab:'res', checked:[], resent:false}, who:'HA.OS Batch', hl:'row-12005', t:'เมื่อสถานะถึง 5/6 Batch จะเรียก status-tracks/details เก็บยอดจ่ายไว้ · กดแถว <b>12005/68</b> (6 โอนเงินสำเร็จ)'},
+   {scr:'track', set:{sel:'12005', tab:'res'}, who:'เจ้าหน้าที่เบิก', hl:'tab-pay', t:'กดแท็บ <b>ยอดจ่าย</b>'},
+   {scr:'track', set:{sel:'12005', tab:'pay'}, who:'NHSO DP', hl:'pay-tbl', t:'เห็นยอดเบิกเทียบยอดจ่ายรายรายการ ยาจ่ายได้น้อยกว่าที่เบิกเพราะ สปสช. จ่ายตามราคากลาง พร้อม repNo / docNo ไว้ใช้อ้างอิงกับ statement', end:true}
+ ]},
+ {id:'sc5', name:'ตั้งค่าช่องทางครั้งแรก', d:'Admin เลือก NHSO DP + ทดสอบ', steps:[
+   {scr:'param', set:{channel:'FDH', tested:false}, who:'ผู้ดูแลระบบ', hl:'opt-nhso', t:'รพ. นี้ต้องส่งตรง ผู้ดูแลระบบเข้าหน้า <b>กำหนด Parameter › ส่งเบิก NHSO DP</b> · เลือก <b>NHSO Digital Platform</b>'},
+   {scr:'param', set:{channel:'NHSODP', tested:false}, who:'ผู้ดูแลระบบ', hl:'btn-test', t:'key / secret ใส่ไว้ใน appsettings ของ site แล้ว (ไม่แสดงในหน้าจอ) · กด <b>ทดสอบเชื่อมต่อ</b> เพื่อลอง sign-on จริง'},
+   {scr:'param', set:{channel:'NHSODP', tested:true}, who:'NHSO DP', hl:'btn-save', t:'sign-on สำเร็จ แปลว่า public key, source-id และ client_secret ถูกต้อง · กด <b>บันทึก</b>'},
+   {scr:'round', set:{channel:'NHSODP', sendPhase:'none'}, who:'เจ้าหน้าที่เบิก', hl:'btn-send', t:'หน้าตรวจสอบรอบส่งเบิก: ปุ่ม <b>ส่ง FDH</b> หายไป เหลือ <b>ตรวจ 13Plus / ส่ง 13Plus</b> เพื่อกันไม่ให้ส่งเบิกซ้ำ 2 ช่องทาง', end:true}
+ ]}
+];
+let scn = null, si = 0, free = 'round';
+
+const WHO = w => ({'เจ้าหน้าที่เบิก':'', 'HA.OS':'sys', 'HA.OS Batch':'sys', 'ผู้ดูแลระบบ':'adm', 'NHSO DP':'nhso'}[w] ?? '');
+
+function curScreen(){ return scn ? scn.steps[si].scr : free; }
+
+function render(){
+  const step = scn && scn.steps[si];
+  $('#sclist').innerHTML = `<h4>Scenario (กดตามได้)</h4>` + SC.map((s,i)=>`<button class="nb ${scn===s?'on':''}" data-sc="${s.id}"><span class="k">${i+1}</span><span>${s.name}<span class="sc-d">${s.d}</span></span></button>`).join('');
+  const ORDER = ['round','check','send','track','cancel','param'];
+  $('#navlist').innerHTML = ORDER.reduce((h,k,i)=>{
+    const x=S[k], g=i===0||S[ORDER[i-1]].grp!==x.grp ? `<h4>ดูทีละหน้าจอ · ${x.grp}</h4>` : '';
+    return h+g+`<button class="nb ${!scn&&k===free?'on':''} ${scn&&k===curScreen()?'part':''}" data-scr="${k}"><span class="k">${x.k}</span><span>${x.name} <span class="pill ${x.tag}">${x.tag==='new'?'ใหม่':'ปรับ'}</span></span></button>`;
+  },'');
+  if (step){
+    const n = scn.steps.length, idx = SC.indexOf(scn);
+    $('#guide').innerHTML = `<div class="gh"><b class="t">Scenario ${idx+1} · ${scn.name}</b><span class="who ${WHO(step.who)}">${step.who}</span><span class="gstep">ขั้นที่ ${si+1}/${n} · ${S[step.scr].k}</span></div>
+      <p>${step.t}</p>
+      ${step.end ? `<div class="gend"><i class="las la-flag-checkered"></i> จบ Scenario นี้แล้ว${SC[idx+1]?` · ต่อด้วย <a href="#" data-sc="${SC[idx+1].id}">Scenario ${idx+2} ${SC[idx+1].name}</a>`:''}</div>` : ''}
+      <div class="gbar"><div class="dots">${scn.steps.map((_,i)=>`<i class="${i<si?'done':i===si?'now':''}"></i>`).join('')}</div>
+        <button class="gb" data-nav="prev" ${si===0?'disabled':''}>← ย้อน</button>
+        <button class="gb" data-nav="restart">เริ่มใหม่</button>
+        <button class="gb primary" data-nav="next" ${step.end?'disabled':''}>ถัดไป →</button></div>`;
+  } else {
+    $('#guide').innerHTML = `<div class="gh"><b class="t">${S[free].k} · ${S[free].name}</b><span class="gstep">โหมดดูทีละหน้าจอ</span></div>
+      <p>กดปุ่ม แท็บ การ์ด หรือแถวในหน้าจอได้อิสระ หรือเลือก <b>Scenario</b> ทางซ้าย เพื่อเดินตามเส้นทางทีละขั้นพร้อมคำอธิบาย</p>`;
+  }
+  const scr = curScreen();
+  $('#stage').innerHTML = `<div class="hx">${S[scr].html()}</div>`;
+  $('#chg').innerHTML = `<h3>สิ่งที่ต้องทำในหน้านี้</h3><p class="sub">${S[scr].k} · ${S[scr].name}</p>` +
+    S[scr].chg.map(([t,x])=>`<div class="ci"><span class="pill ${t}">${t==='new'?'ใหม่':t==='mod'?'ปรับ':'เดิม'}</span><span>${x}</span></div>`).join('');
+  if (step && step.hl){ const el = document.querySelector(`#stage [data-k="${step.hl}"]`); if (el){ el.classList.add('hl'); el.scrollIntoView({block:'center', behavior:'smooth'}); } }
+}
+
+function goStep(i){ si = Math.max(0, Math.min(scn.steps.length-1, i)); Object.assign(st, scn.steps[si].set||{}); render(); }
+function startSc(id){ scn = SC.find(s=>s.id===id); st = {...BASE}; history.replaceState(null,'','#'+id); goStep(0); window.scrollTo({top:0}); }
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  const sc = t.closest('[data-sc]'); if (sc){ e.preventDefault(); startSc(sc.dataset.sc); return; }
+  const nv = t.closest('[data-nav]'); if (nv){ const a = nv.dataset.nav; if (a==='next') goStep(si+1); else if (a==='prev') goStep(si-1); else startSc(scn.id); return; }
+  const sn = t.closest('[data-scr]'); if (sn){ scn = null; st = {...BASE}; free = sn.dataset.scr; history.replaceState(null,'','#'+free); render(); window.scrollTo({top:0}); return; }
+  if (!t.closest('#stage')) return;
+
+  if (scn){                                   /* scenario: only the highlighted target advances */
+    const step = scn.steps[si];
+    if (step.hl && t.closest(`[data-k="${step.hl}"]`)){
+      if (step.hl==='btn-test') toast('sign-on สำเร็จ · token หมดอายุ 17/11/2569 23:59');
+      if (step.hl==='btn-save') toast('บันทึกแล้ว · ช่องทางส่งเบิก = NHSO Digital Platform');
+      if (step.hl==='btn-confirm') toast('ยกเลิก 1 รายการ (Y) · ส่งใหม่ 1 รายการ (SAVED)');
+      goStep(si+1);
+    } else if (!step.end && step.hl) toast('ในขั้นนี้ให้กดจุดที่มีกรอบสีเหลือง');
+    return;
+  }
+  /* free mode: make the screen respond to clicks */
+  const f = t.closest('[data-filter]'); if (f){ st.filter = f.dataset.filter==='all' ? null : +f.dataset.filter; render(); return; }
+  const r = t.closest('[data-row]'); if (r){ const hn = r.dataset.row; st.sel = hn; st.checked = st.checked.includes(hn) ? st.checked.filter(x=>x!==hn) : [...st.checked, hn]; render(); return; }
+  const tb = t.closest('[data-tab]'); if (tb){ st.tab = tb.dataset.tab; render(); return; }
+  const k = t.closest('[data-k]')?.dataset.k;
+  if (k==='btn-wait'){ st.sendPhase='done'; render(); return; }
+  if (k==='btn-test'){ st.tested=true; toast('sign-on สำเร็จ'); render(); return; }
+  if (k==='opt-nhso'){ st.channel='NHSODP'; render(); return; }
+  if (k==='btn-confirm'){ st.resent=true; st.checked=[]; free='track'; toast('ยกเลิกแล้วส่งใหม่'); render(); return; }
+  if (k==='btn-tracknow'){ toast('เรียก status-tracks แล้ว · อัปเดต 50 รายการ'); return; }
+  if (k==='btn-resend'){ toast('ส่งใหม่ได้เฉพาะรายการที่ยกเลิกแล้ว'); return; }
+  const g = t.closest('[data-go]'); if (g){ free = g.dataset.go; if (free==='send') st.sendPhase='progress'; render(); window.scrollTo({top:0}); }
+});
+
+const h = location.hash.slice(1);
+if (SC.find(s=>s.id===h)) startSc(h); else { if (S[h]) free = h; render(); }
+</script>
+</body>
+</html>

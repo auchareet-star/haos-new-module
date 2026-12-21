@@ -1,7 +1,11 @@
 # มี repo ของตัวเองแยกอยู่แล้ว
-module/
-queue/
+/module/
+/queue/
 /new-queue/
 
 # เอกสารต้นทางจากผู้ขาย ไม่ขึ้น repo
-integrate-erp/data/
+/integrate-erp/data/
+
+# เอกสารส่งมอบงาน/วางบิล และเอกสารอ้างอิง ไม่ขึ้น repo (repo นี้เป็น public)
+/cr/
+/docs/

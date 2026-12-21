@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่ — HA.OS</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="../assets/style.css">
 <style>
   figure { margin: 14px 0 18px; break-inside: avoid-page; }
   figure img { display: block; max-width: 100%; margin: 0 auto; border: 1px solid #c9ced6; border-radius: 4px; }
@@ -59,7 +59,7 @@
 <main class="canvas">
 
 <!-- ===== ปก ===== -->
-<section class="page cover-page" id="top"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page cover-page" id="top"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <div class="cv"><div class="cv-top">คู่มือการใช้งาน</div>
 <div class="cv-mid"><div class="cv-l">ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="cv-l">โรงพยาบาลนครปฐม</div></div>
 <div class="cv-title">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่</div>
@@ -74,7 +74,7 @@
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
 <!-- ===== ประวัติ + สารบัญ ===== -->
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 class="nonum">ประวัติการแก้ไขเอกสาร</h1>
 <table class="grid"><colgroup><col style="width:12%"><col style="width:20%"><col><col style="width:22%"></colgroup>
 <thead><tr><th>ฉบับที่</th><th>วันที่</th><th>รายละเอียดการแก้ไข</th><th>ผู้จัดทำ</th></tr></thead><tbody>
@@ -147,7 +147,7 @@
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
 <!-- ===== 1 บทนำ ===== -->
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 id="ch1">1. บทนำ</h1>
 <h2 id="sec-1-1">1.1 วัตถุประสงค์และขอบเขต</h2>
 <p>คู่มือนี้อธิบายการตั้งค่าและการใช้งานระบบคิวผู้ป่วยนอกแบบใหม่ใน HA.OS ตั้งแต่ผู้ป่วย Walk-in มาถึงช่องเวชระเบียน ได้บัตรคิว ไปต่อแถวเปิด Visit จนพยาบาลหน้าห้องตรวจออกบัตรคิวห้องตรวจและแพทย์เรียกเข้าห้อง รวมถึงหน้าจอที่เจ้าหน้าที่ใช้ตรวจคำขอทำบัตรและคำขอนัดที่ผู้ป่วยส่งมาทางออนไลน์</p>
@@ -214,7 +214,7 @@
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
 <!-- ===== 2 การตั้งค่า ===== -->
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 id="ch2">2. การตั้งค่าก่อนใช้งาน</h1>
 <p>ทำครั้งเดียวต่อคลินิก ก่อนวันเริ่มใช้ ควรทำนอกเวลาให้บริการ เพราะการเปิดหรือปิดคิวใหม่มีผลทันทีกับคลินิกหลักและคลินิกย่อยทั้งหมด</p>
 
@@ -364,7 +364,7 @@
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
 <!-- ===== 3 ออกบัตร Walk-in ===== -->
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 id="ch3">3. เวชระเบียน: ออกบัตรคิว Walk-in</h1>
 <p><span class="who">เจ้าหน้าที่เวชระเบียน</span> เมนู 2. งานเวชระเบียน › จองคิว Walk-in</p>
 <p>หน้าจอแบ่งเป็น 3 ขั้น ทำตามลำดับ ขั้นที่ 1 อ่านบัตรหรือค้นหาผู้ป่วย ขั้นที่ 2 เลือกคลินิกจาก Dashboard ขั้นที่ 3 ออกบัตร ด้านล่างเป็นรายการบัตรของวันนี้</p>
@@ -460,7 +460,7 @@
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
 <!-- ===== 4 เวชระเบียน ===== -->
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 id="ch4">4. เวชระเบียน: เปิด Visit ให้ผู้ป่วยที่ถือบัตร</h1>
 <p><span class="who">เจ้าหน้าที่เวชระเบียน</span> เมนู 2. งานเวชระเบียน › สิทธิการรักษา / Visit</p>
 <p>เปิด Visit ตามขั้นตอนเดิม ไม่ต้องพิมพ์เลขบัตรคิว ระบบผูกบัตรคิว Walk-in ของวันนี้กับ Visit ให้เองจากผู้ป่วยและคลินิก เมื่อผูกแล้ว ผู้ป่วยจะขึ้นที่หน้าห้องตรวจในสถานะรอซักประวัติ</p>
@@ -508,7 +508,7 @@
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
 <!-- ===== 5 กำหนดห้องแพทย์ ===== -->
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 id="ch5">5. กำหนดห้องแพทย์วันนี้</h1>
 <p><span class="who">พยาบาลหน้าห้องตรวจ</span> เมนู ห้องตรวจผู้ป่วยนอก › กำหนดห้องแพทย์วันนี้ ทำก่อนเริ่มรอบ หรือกำหนดล่วงหน้าได้ <span class="new">ใหม่</span></p>
 <p>เมื่อเข้าเมนูของห้องตรวจครั้งแรก ระบบให้เลือกห้องตรวจ (คลินิก) ที่จะทำงาน</p>
@@ -546,7 +546,7 @@
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
 <!-- ===== 6 หน้าห้องตรวจ ===== -->
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 id="ch6">6. หน้าห้องตรวจ: ออกบัตรคิวห้องตรวจ</h1>
 <p><span class="who">พยาบาลหน้าห้องตรวจ</span> เมนู ห้องตรวจผู้ป่วยนอก › หน้าห้องตรวจ · ออกบัตรคิว</p>
 <p>หน้าจอมี 3 ส่วน <b>รับบัตร / รอซักประวัติ</b> คือผู้ป่วยที่มาถึงแต่ยังไม่มีเลขคิวห้องตรวจ <b>ออกบัตรคิวห้องตรวจ</b> คือส่วนทำงานของคนที่เลือก และ <b>แถวรอเข้าห้องตรวจ</b> คือคิวที่ออกแล้ว</p>
@@ -600,7 +600,7 @@
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
 <!-- ===== 7 เรียกคิว ===== -->
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 id="ch7">7. เรียกคิวเข้าห้องตรวจ</h1>
 <h2 id="sec-7-1">7.1 แพทย์เปิดระบบคิว</h2>
 <p><span class="who">แพทย์</span> เมนู 10. ห้องตรวจแพทย์ › บันทึกการตรวจรักษา › ปุ่ม <b>เปิดระบบคิว</b> มุมขวาบน</p>
@@ -701,7 +701,7 @@
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
 <!-- ===== 8 ออนไลน์ ===== -->
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 id="ch8">8. คำขอทำบัตรและคำขอนัดออนไลน์</h1>
 <h2 id="sec-8-1">8.1 คำขอทำบัตรออนไลน์</h2>
 <p><span class="who">เจ้าหน้าที่เวชระเบียน</span> เมนู 2. งานเวชระเบียน › คำขอทำบัตรออนไลน์</p>
@@ -749,7 +749,7 @@
 <div class="warn">ถ้านัดมีป้ายเตือน ระบบถามยืนยัน "นัดนี้ไม่ตรงกับที่คนไข้ขอ" ก่อน ตรวจให้แน่ใจก่อนกดยืนยัน เพราะใช้นัดตอบคำขอแล้วย้อนคืนจากหน้าจอไม่ได้</div>
 <figure><img src="img/o05-appt-mismatch.png" alt="ยืนยันใช้นัดที่ไม่ตรงกับคำขอ"><figcaption>รูปที่ 8-5 ระบบถามยืนยันเมื่อนัดไม่ตรงกับคำขอ กด ตกลง เพื่อใช้นัด หรือ ปิด เพื่อยกเลิก</figcaption></figure>
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h3>ขอเลื่อนนัด</h3>
 <p>คำขอเลื่อนนัดแสดงกล่อง <b>นัดเดิม</b> พร้อมสถานะของนัด และเหตุที่ขอเลื่อน หน้านี้ไม่มีส่วนลงนัดใหม่</p>
 <ul>
@@ -778,7 +778,7 @@
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
 <!-- ===== 9 ผู้ป่วย ===== -->
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 id="ch9">9. หน้าจอของผู้ป่วยบนมือถือ</h1>
 <p><span class="who">ผู้ป่วยและญาติ</span> เปิดจากลิงก์หรือ QR Code ที่โรงพยาบาลประกาศ ใช้บนมือถือได้ทันที ไม่ต้องติดตั้งแอปและไม่ต้องลงชื่อเข้าใช้ ทุกหน้ายืนยันตัวผู้ป่วยด้วย <b>เลขบัตรประชาชนและวันเกิด</b></p>
 <p>บทนี้ใช้สอนเจ้าหน้าที่ที่ต้องตอบคำถามผู้ป่วย และใช้ทำสื่อแนะนำผู้ป่วย คำขอที่ผู้ป่วยส่งจากหน้าเหล่านี้จะไปอยู่ที่หน้าจอของเจ้าหน้าที่ในบทที่ 8</p>
@@ -814,7 +814,7 @@
 </tbody></table>
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h2 id="sec-9-3">9.3 ลงทะเบียนทำบัตรใหม่</h2>
 <p>ผู้ป่วยกรอกข้อมูล 5 ส่วน ช่องที่มีดอกจันสีแดงต้องกรอก ถ้ากรอกไม่ครบ ระบบแจ้ง "ยังกรอกไม่ครบหรือไม่ถูกต้อง" และขึ้นข้อความสีแดงใต้ช่องที่ต้องแก้</p>
 <ol class="steps">
@@ -838,7 +838,7 @@
 <p>ผู้ป่วยยังไม่ได้ HN ทันที เจ้าหน้าที่เวชระเบียนต้องตรวจและยืนยันคำขอก่อน (หัวข้อ 8.1)</p>
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h2 id="sec-9-4">9.4 ขอนัดออนไลน์</h2>
 <p>สำหรับผู้ที่มี HN แล้ว คำขอนี้ยังไม่ใช่นัด เจ้าหน้าที่งานนัดหมายจะลงนัดตามตารางที่ว่าง แล้วโทรแจ้งผู้ป่วย</p>
 <ol class="steps">
@@ -854,7 +854,7 @@
 <p>ถ้าไม่พบ HN ระบบให้กลับไปแก้ข้อมูล หรือไปลงทะเบียนทำบัตรใหม่ ถ้ามีคำขอนัดคลินิกเดียวกันรออยู่แล้ว ระบบแจ้งว่าไม่ต้องส่งซ้ำ</p>
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h2 id="sec-9-5">9.5 ขอเลื่อนนัด</h2>
 <p>นัดเดิมยังใช้ได้ จนกว่าเจ้าหน้าที่จะเลื่อนนัดแล้วโทรแจ้งวันนัดใหม่</p>
 <ol class="steps">
@@ -885,7 +885,7 @@
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
 <!-- ===== 10 FAQ ===== -->
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 id="ch10">10. ปัญหาที่พบบ่อย</h1>
 <div class="tcap">ตารางที่ 10-1 อาการ สาเหตุ และวิธีแก้</div>
 <table class="grid"><colgroup><col style="width:30%"><col style="width:32%"><col></colgroup>
@@ -926,7 +926,7 @@
 <figure><img src="img/f06-no-queue.png" alt="แจ้ง Visit ที่ไม่มีคิว"><figcaption>รูปที่ 10-1 แถบแจ้ง Visit ที่ไม่มีคิว ด้านบนของหน้าห้องตรวจ</figcaption></figure>
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 id="ch11">11. กรณีทดสอบ</h1>
 <p>ใช้ทดสอบบนเว็บ Demo (หัวข้อ 1.5) ก่อนเปิดใช้จริง ทำตามลำดับหัวข้อ เพราะข้อมูลของหัวข้อหลังใช้ผลของหัวข้อก่อน ทุกกรณีใช้คลินิก TEST และข้อมูลสมมติเท่านั้น</p>
 <p>วิธีบันทึกผล: ติ๊ก ผ่าน หรือ ไม่ผ่าน ทุกข้อ ข้อที่ไม่ผ่านให้จด รหัสกรณี เลขบัตร / HN ที่ใช้ เวลาที่ทำ และถ่ายรูปหน้าจอหรือบัตรที่พิมพ์ออกมา แล้วส่งให้ทีมพัฒนา</p>
@@ -945,7 +945,7 @@
 <tr><td>☐</td><td>ผู้ใช้ทดสอบมีสิทธิ์ครบ: เวชระเบียน พยาบาลหน้าห้องตรวจ แพทย์ งานนัดหมาย</td><td>ผู้ดูแลระบบ</td></tr>
 </tbody></table>
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h2 id="sec-11-2">11.2 การตั้งค่าและกำหนดห้องแพทย์</h2>
 <div class="tcap">ตารางที่ 11-2 การตั้งค่า (บทที่ 2) และกำหนดห้องแพทย์ (บทที่ 5)</div>
 <table class="grid tc"><colgroup><col style="width:9%"><col style="width:40%"><col><col style="width:9%"></colgroup>
@@ -987,7 +987,7 @@
 <tr><td>B15</td><td>ตั้งจำนวน Walk-in วันนี้ให้เหลืออีก 1 ที่จากจำนวนบัตร V ที่ออกแล้ว กดปุ่ม ใกล้เต็ม เสร็จแล้วตั้งจำนวนกลับตามเดิม</td><td>TEST ขึ้นในกลุ่ม ใกล้เต็ม</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
 </tbody></table>
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h2 id="sec-11-4">11.4 เปิด Visit</h2>
 <div class="tcap">ตารางที่ 11-4 เปิด Visit (บทที่ 4)</div>
 <table class="grid tc"><colgroup><col style="width:9%"><col style="width:40%"><col><col style="width:9%"></colgroup>
@@ -1028,7 +1028,7 @@
 <tr><td>E18</td><td>บันทึกซักประวัติของผู้ป่วยในรายการ แล้วกลับมาหน้าห้องตรวจ</td><td>ปุ่ม ซักประวัติ ของแถวนั้นหายไป เหลือปุ่ม ออกบัตรคิว</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
 </tbody></table>
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h2 id="sec-11-6">11.6 เรียกคิวเข้าห้องตรวจ</h2>
 <div class="tcap">ตารางที่ 11-6 เรียกคิวเข้าห้องตรวจ (บทที่ 7)</div>
 <table class="grid tc"><colgroup><col style="width:9%"><col style="width:40%"><col><col style="width:9%"></colgroup>
@@ -1070,7 +1070,7 @@
 <tr><td>G10</td><td>ลงนัดกับตารางแบบนัดเป็นช่วงที่เหลือแต่ส่วนที่สำรอง</td><td>แจ้ง "ช่วงเวลานี้เหลือเฉพาะที่สำรองให้ผู้ป่วย Walk-in"</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
 </tbody></table>
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h2 id="sec-11-8">11.8 หน้าจอผู้ป่วยและตู้ Kiosk</h2>
 <div class="tcap">ตารางที่ 11-8 ติดตามคิว ตู้ Kiosk และหน้าตรวจสอบคิว (หัวข้อ 9.6)</div>
 <table class="grid tc"><colgroup><col style="width:9%"><col style="width:40%"><col><col style="width:9%"></colgroup>
@@ -1102,7 +1102,7 @@
 <tr><td>I12</td><td>แท็บ ดำเนินการแล้ว ติ๊ก เฉพาะที่ยังไม่แจ้งคนไข้ เปิดคำขอจาก I07 กรอกหมายเหตุ กด บันทึกว่าโทรแจ้งแล้ว</td><td>ก่อนบันทึก คำขอ I07 อยู่ในตัวกรอง หลังบันทึก กล่องแสดง "โทรแจ้งแล้ว" ชื่อผู้โทร เวลา และหมายเหตุ คำขอหายจากตัวกรอง</td><td>☐ ผ่าน<br>☐ ไม่ผ่าน</td></tr>
 </tbody></table>
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h2 id="sec-11-10">11.10 คลินิกที่ไม่ได้เปิดคิวใหม่</h2>
 <p>ทดสอบว่าคลินิกที่ยังใช้คิวเดิมทำงานเหมือนเดิม ใช้คลินิกทดสอบที่เตรียมในหัวข้อ 11.1</p>
 <div class="tcap">ตารางที่ 11-10 คลินิกที่ไม่ได้เปิดคิวใหม่</div>
@@ -1134,7 +1134,7 @@
 </div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
 
 <!-- ===== 12 ข้อจำกัด ===== -->
-<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="../assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="../assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
 <h1 id="ch12">12. ข้อจำกัดของฉบับนี้</h1>
 <ol>
 <li>ฉบับนี้เป็นฉบับร่างสำหรับช่วงทดสอบ ชื่อปุ่มและข้อความอาจเปลี่ยนตามผลทดสอบ จะปรับคู่มือก่อนสอนผู้ใช้</li>
